@@ -1,20 +1,22 @@
 # SHADOW Feature Register
 
-**Status legend:** Planned = requested but not implemented/verified; In progress = active work with code evidence; Implemented = code exists; Tested = verification evidence recorded; Blocked = dependency prevents progress.
+**Status legend:** Planned = not implemented; In progress = code exists but end-to-end verification remains; Implemented = complete implementation with appropriate verification; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Current baseline:** The new .NET 8 WPF solution and initial navigation shell exist on the work/shadow-v1-foundation branch. Only the desktop shell/navigation is in progress. No AI capability is yet claimed complete or tested.
+**Current baseline:** The new .NET 8 WPF app builds on Windows CI with zero warnings. Seven SHADOW.Core tests pass. Manual launch and live provider verification on a user's Windows PC remain pending.
 
 ## Desktop shell and experience
-- [x] .NET 8 WPF solution and Windows app entry point (implemented; CI build pending)
-- [~] Unified dark command-center shell and section navigation (initial implementation; visual/runtime verification pending)
+- [x] .NET 8 WPF solution and Windows app entry point (Windows CI Release build passed)
+- [~] Unified dark command-center shell and section navigation (build passed; visual/runtime verification pending)
 - [ ] Responsive layout, motion, accessibility and polished settings
 - [ ] Diagnostics and actionable error reporting
 
 ## Core assistant
-- [ ] AI chat, streaming responses, cancellation, conversation history
+- [~] OpenAI-compatible provider abstraction and chat-completions request/response client (core tests pass; live provider verification pending)
+- [~] AI Chat page with in-session conversation context (build passed; manual UI and live API verification pending)
+- [ ] Streaming responses, cancellation and persistent conversation history
 - [ ] Universal Agent / main orchestrator
 - [ ] Specialist agents and skill routing
-- [ ] Online model configuration and provider abstraction
+- [x] Provider URL/model/API key settings; API key encrypted with Windows DPAPI for current user
 - [ ] Offline/local model integration and resource-aware fallback
 - [ ] Character/personality configuration and persistence
 
@@ -27,7 +29,7 @@
 
 ## Memory and data
 - [ ] Persistent user-controlled memory
-- [ ] Encrypted local database and sensitive-data handling
+- [ ] Encrypted local database and sensitive-data handling beyond provider credentials
 - [ ] Backup, export, restore, and recovery flow
 - [ ] Clear data boundaries and privacy controls
 
@@ -54,7 +56,8 @@
 ## Compatibility and delivery
 - [ ] Hardware capability detection without unnecessary GPU dependency
 - [ ] Windows compatibility matrix (x64 first; other architectures only when supported)
-- [ ] Automated tests and clean Windows build verification
+- [x] Windows CI Release build and seven passing SHADOW.Core tests
+- [ ] Manual Windows startup, chat, settings and device verification
 - [ ] Installer, upgrade, repair, and uninstall verification
 
 ## Evidence required to change status
