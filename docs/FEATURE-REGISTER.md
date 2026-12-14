@@ -2,13 +2,13 @@
 
 **Status legend:** Planned = not implemented; In progress = code exists but end-to-end verification remains; Implemented = complete implementation with appropriate verification; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Current baseline:** The new .NET 8 WPF app builds on Windows CI with zero warnings. The latest Windows CI run (#88) completed successfully with a zero-warning Release build and 9 passing core tests, including streaming and cancellation coverage. Manual launch and live provider verification on a user's Windows PC remain pending.
+**Current baseline:** The new .NET 8 WPF app builds on Windows CI with zero warnings. The latest Windows CI run (#96) completed successfully with a zero-warning Release build and 9 passing core tests, including streaming and cancellation coverage. Manual launch and live provider verification on a user's Windows PC remain pending.
 
 ## Desktop shell and experience
 - [x] .NET 8 WPF solution and Windows app entry point (Windows CI Release build passed)
 - [~] Unified dark command-center shell and section navigation (build passed; visual/runtime verification pending)
 - [ ] Responsive layout, motion, accessibility and polished settings
-- [ ] Diagnostics and actionable error reporting
+- [~] Provider connection test using a short model request (code and CI build verified; live provider/UI test pending)\n- [ ] Broader diagnostics and actionable error reporting
 
 ## Core assistant
 - [~] OpenAI-compatible provider abstraction and chat-completions request/response client (core tests pass; live provider verification pending)
