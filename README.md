@@ -32,4 +32,4 @@ This repository currently contains the initial README baseline only. The applica
 
 ## Intended platform
 
-Windows desktop, with x64 as the initial packaging target and compatibility work for ordinary Windows PCs. Minimum hardware support must be established by real tests rather than promises.
+Windows desktop, with x64 as the initial packaging target and compatibility work for ordinary Windows PCs. Minimum hardware support must be established by real tests rather than promises. Until the application source is imported, CI can validate repository records but cannot perform an application build.
