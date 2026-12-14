@@ -9,7 +9,7 @@ A stage advances only with recorded evidence.
 - [ ] Confirm branch/PR workflow
 
 ## Stage 1 — Source recovery and audit
-- [ ] Locate authoritative existing SHADOW source and exact commit
+- [ ] Locate authoritative existing SHADOW source and exact commit (blocked: previous repo currently returns 404; see SOURCE-RECOVERY.md)
 - [ ] Create and verify a recoverable backup before migration
 - [ ] Inventory projects, dependencies, features, settings, tests, and installer
 - [ ] Record baseline build/test results and known defects
