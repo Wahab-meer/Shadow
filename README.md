@@ -5,7 +5,7 @@ SHADOW is a Windows desktop AI assistant project. The repository is currently be
 ## Repository policy
 
 - **Visibility:** Public
-- **License:** Proprietary. Public visibility does not grant permission to use, copy, modify, redistribute, or sell this software.
+- **License:** Proprietary. The proprietary notice does not make a public repository private; GitHub's Terms still allow users to view and fork public repositories. See [GitHub's licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
 - **Default branch:** `main` is reserved for reviewed, stable changes.
 - **Development:** Work is carried out on focused branches and merged only after review and verification.
 
