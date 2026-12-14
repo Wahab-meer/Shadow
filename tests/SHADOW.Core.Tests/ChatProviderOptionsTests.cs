@@ -1,3 +1,4 @@
+using Xunit;
 using SHADOW.Core;
 
 namespace SHADOW.Core.Tests;
