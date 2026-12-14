@@ -11,7 +11,7 @@
     <StackPanel DockPanel.Dock="Top">
      <StackPanel Orientation="Horizontal" Margin="4,8,0,34">
       <Border Width="38" Height="38" CornerRadius="12" Background="#29234C"><TextBlock Text="S" Foreground="#B9AEFF" FontSize="23" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-      <StackPanel Margin="12,0,0,0" VerticalAlignment="Center"><TextBlock Text="SHADOW" FontSize="18" FontWeight="Bold" LetterSpacing="2"/><TextBlock Text="PERSONAL AI SYSTEM" FontSize="9" Foreground="{StaticResource MutedBrush}" CharacterSpacing="1.4"/></StackPanel>
+      <StackPanel Margin="12,0,0,0" VerticalAlignment="Center"><TextBlock Text="SHADOW" FontSize="18" FontWeight="Bold"/><TextBlock Text="PERSONAL AI SYSTEM" FontSize="9" Foreground="{StaticResource MutedBrush}"/></StackPanel>
      </StackPanel>
      <TextBlock Text="WORKSPACE" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="8,0,0,12"/>
      <Button Content="◈   Overview" HorizontalContentAlignment="Left" Background="#282344" Margin="0,0,0,7" Click="Navigate_Click" Tag="Overview"/>
@@ -34,14 +34,14 @@
   <Grid Grid.Column="1" Margin="34,28,34,28">
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
    <Grid Grid.Row="0" Margin="0,0,0,28">
-    <StackPanel><TextBlock x:Name="PageEyebrow" Text="PERSONAL AI COMMAND CENTER" Foreground="{StaticResource AccentBrightBrush}" FontSize="10" FontWeight="Bold" CharacterSpacing="2"/><TextBlock x:Name="PageTitle" Text="Good to see you." FontSize="30" FontWeight="SemiBold" Margin="0,7,0,0"/><TextBlock x:Name="PageSubtitle" Text="Your workspace is ready. Choose a capability to get started." Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,5,0,0"/></StackPanel>
+    <StackPanel><TextBlock x:Name="PageEyebrow" Text="PERSONAL AI COMMAND CENTER" Foreground="{StaticResource AccentBrightBrush}" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="PageTitle" Text="Good to see you." FontSize="30" FontWeight="SemiBold" Margin="0,7,0,0"/><TextBlock x:Name="PageSubtitle" Text="Your workspace is ready. Choose a capability to get started." Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,5,0,0"/></StackPanel>
     <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#171B2C" CornerRadius="18" Padding="13,9"><StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Fill="#50D6A0" VerticalAlignment="Center"/><TextBlock Text="  LOCAL APP" FontSize="10" FontWeight="Bold" Foreground="#B8C1D9"/></StackPanel></Border>
    </Grid>
    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
     <StackPanel>
      <Border Background="#17162C" BorderBrush="#39315F" BorderThickness="1" CornerRadius="18" Padding="26" Margin="0,0,0,20">
       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-       <StackPanel VerticalAlignment="Center"><TextBlock Text="YOUR AI. YOUR WORKFLOW." Foreground="#B5A9FF" FontSize="10" FontWeight="Bold" CharacterSpacing="1.5"/><TextBlock Text="One assistant. Many capabilities." FontSize="24" FontWeight="SemiBold" Margin="0,10,0,7"/><TextBlock Text="SHADOW is being built as an orchestrator with specialist agents for voice, coding, browser tasks and more." Foreground="#B9BBD0" FontSize="13" TextWrapping="Wrap" MaxWidth="620"/><Button Content="Open AI Chat  →" HorizontalAlignment="Left" Background="#7665E8" Padding="18,11" Margin="0,20,0,0" Click="Navigate_Click" Tag="AI Chat"/></StackPanel>
+       <StackPanel VerticalAlignment="Center"><TextBlock Text="YOUR AI. YOUR WORKFLOW." Foreground="#B5A9FF" FontSize="10" FontWeight="Bold"/><TextBlock Text="One assistant. Many capabilities." FontSize="24" FontWeight="SemiBold" Margin="0,10,0,7"/><TextBlock Text="SHADOW is being built as an orchestrator with specialist agents for voice, coding, browser tasks and more." Foreground="#B9BBD0" FontSize="13" TextWrapping="Wrap" MaxWidth="620"/><Button Content="Open AI Chat  →" HorizontalAlignment="Left" Background="#7665E8" Padding="18,11" Margin="0,20,0,0" Click="Navigate_Click" Tag="AI Chat"/></StackPanel>
        <Border Grid.Column="1" Width="116" Height="116" CornerRadius="58" Background="#29234C" BorderBrush="#554A91" BorderThickness="1" Margin="22,0,8,0"><TextBlock Text="S" FontSize="66" FontWeight="Light" Foreground="#C4BBFF" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
       </Grid>
      </Border>
