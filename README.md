@@ -1,36 +1,45 @@
 # SHADOW
 
-SHADOW is a Windows desktop AI assistant project. The repository is currently being prepared for a verified source-code import and staged implementation.
+SHADOW is a Windows desktop personal AI assistant being rebuilt as a unified, agent-oriented application.
 
-## Repository policy
+## Current application foundation
 
-- **Visibility:** Public
-- **License:** Proprietary. The proprietary notice does not make a public repository private; GitHub's Terms still allow users to view and fork public repositories. See [GitHub's licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
-- **Default branch:** `main` is reserved for reviewed, stable changes.
-- **Development:** Work is carried out on focused branches and merged only after review and verification.
+- .NET 8 WPF Windows desktop solution (SHADOW.sln)
+- Dark purple/blue command-center shell with navigation for Overview, AI Chat, Agents, Voice Studio, Memory, Computer Control, Files & Projects, and Settings
+- Basic navigation behavior and clear in-progress status messaging
+- Standard-user launch manifest; the shell does not request administrator privileges
+- No mandatory discrete GPU dependency
 
-See [LICENSE](LICENSE), [SECURITY.md](SECURITY.md), and the project records in [docs/](docs/).
+## Product architecture
 
-## Current state
+The intended design is a central orchestrator coordinating specialist capabilities: conversation, voice, memory, coding, browser automation and desktop automation. Each capability will be implemented behind a clear service boundary and tracked in the feature register.
 
-This repository currently contains the initial README baseline only. The application source, solution files, build pipeline, and installer have **not yet been imported or verified here**. No feature should be considered implemented merely because it appears in the roadmap.
+Actions that can affect the user's computer or external accounts must use scoped permissions, previews and user confirmation. SHADOW must not claim an action succeeded unless the underlying operation reports success.
 
-## Project records
+## Compatibility direction
 
-- [Feature register](docs/FEATURE-REGISTER.md) — requested capabilities and honest status tracking.
-- [Architecture direction](docs/ARCHITECTURE.md) — intended modular architecture; subject to source audit.
-- [Roadmap](docs/ROADMAP.md) — staged delivery and verification gates.
-- [Source recovery audit](docs/SOURCE-RECOVERY.md) — provenance and safe migration gate.
-- [Contributing](CONTRIBUTING.md) — branch, commit, and review rules.
+The first target is Windows 11 x64, including modest PCs (the initial target profile is 4 GB RAM and entry-level graphics). The desktop shell must not require a GPU. Heavy local models and optional services must be configurable and must not block basic app startup. Actual compatibility claims require testing on real hardware.
 
-## Development principles
+## Build and run
 
-1. Audit and preserve existing project source before migration.
-2. Keep a recoverable Git history; never replace the project with an unrelated rewrite.
-3. Track each capability as planned, in progress, implemented, tested, or blocked.
-4. Do not call a build, test, installer, or hardware check successful unless its result is recorded.
-5. Keep credentials, tokens, and personal information out of Git.
+On Windows with the .NET 8 SDK:
 
-## Intended platform
+```powershell
+dotnet restore SHADOW.sln
+dotnet build SHADOW.sln --configuration Release
+dotnet run --project src/SHADOW/SHADOW.csproj
+```
 
-Windows desktop, with x64 as the initial packaging target and compatibility work for ordinary Windows PCs. Minimum hardware support must be established by real tests rather than promises. Until the application source is imported, CI can validate repository records but cannot perform an application build.
+GitHub Actions runs the Windows .NET build for solution changes. A successful connector commit is not itself proof that the app builds; use the CI run result as the build gate.
+
+## Honest implementation status
+
+This branch is the initial application shell, **not a feature-complete assistant**. The following are still pending implementation and verification: model/provider connectivity, real chat requests, persistent encrypted memory, Urdu/English speech recognition and synthesis, wake word, orchestrator and specialist agents, browser automation, permissioned desktop control, coding workflows, automated tests, hardware compatibility checks, and signed installer packaging.
+
+No capability should be described as complete until its implementation and tests are recorded. See:
+
+- [Feature register](docs/FEATURE-REGISTER.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Source recovery audit](docs/SOURCE-RECOVERY.md)
+- [Security policy](SECURITY.md)
