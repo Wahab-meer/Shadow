@@ -60,7 +60,10 @@
    <Grid x:Name="ChatView" Grid.Row="1" Visibility="Collapsed">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <Border Grid.Row="0" Background="#171B2C" CornerRadius="12" Padding="14" Margin="0,0,0,14">
-     <StackPanel><TextBlock Text="AI CONVERSATION" Foreground="{StaticResource AccentBrightBrush}" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="ChatStatusText" Text="Configure your provider in Settings to start chatting." Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,5,0,0"/></StackPanel>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="AI CONVERSATION" Foreground="{StaticResource AccentBrightBrush}" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="ChatStatusText" Text="Configure your provider in Settings to start chatting." Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,5,0,0"/></StackPanel>
+      <Button Grid.Column="1" Content="Clear history" Background="#303956" Padding="12,8" VerticalAlignment="Center" Click="ClearChatHistory_Click"/>
+     </Grid>
     </Border>
     <Border Grid.Row="1" Background="{StaticResource PanelBrush}" CornerRadius="14" Padding="14" Margin="0,0,0,14">
      <ListBox x:Name="ChatMessagesList" Background="Transparent" BorderThickness="0" ScrollViewer.VerticalScrollBarVisibility="Auto">
