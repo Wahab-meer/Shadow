@@ -3,7 +3,7 @@
 This document describes the clean rebuild architecture. The current implementation includes the WPF shell, a small provider-neutral core library, an OpenAI-compatible streaming chat client, and DPAPI-protected provider settings. Other capabilities remain planned.
 
 ## Layers
-- **Desktop shell (implemented foundation):** WPF window, navigation, visual theme, AI Chat page and provider Settings page.
+- **Desktop shell (implemented foundation):** WPF window, navigation, visual theme, AI Chat page, provider Settings page and a short-request provider connection test.
 - **Core contracts (implemented):** chat message/request/response models and the IChatClient abstraction.
 - **Provider adapter (implemented foundation):** OpenAI-compatible chat-completions HTTP client using server-sent events, URL validation, cancellation tokens and response parsing.
 - **Provider settings (implemented):** API base URL, model and API key; key is encrypted using Windows DPAPI CurrentUser before local persistence.
@@ -24,7 +24,7 @@ This document describes the clean rebuild architecture. The current implementati
 9. Record action outcomes; never report success before the underlying operation confirms it.
 
 ## Verification
-Windows CI run #88 completed successfully: Release build succeeded with 0 warnings and all 9 core tests passed. Coverage includes provider endpoint validation, local HTTP allowance, request authorization/endpoint, streamed response parsing, omitted optional request settings and cancellation. The WPF UI and DPAPI settings still require manual runtime verification on Windows with a real provider account.
+Windows CI run #96 completed successfully: Release build succeeded with 0 warnings and all 9 core tests passed. Coverage includes provider endpoint validation, local HTTP allowance, request authorization/endpoint, streamed response parsing, omitted optional request settings and cancellation. The WPF UI and DPAPI settings still require manual runtime verification on Windows with a real provider account.
 
 ## Planned next
 Next: manually verify streamed chat and DPAPI settings on Windows, add provider connectivity diagnostics, then persistent conversation history, encrypted memory and agent orchestration contracts.
