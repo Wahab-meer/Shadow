@@ -80,7 +80,7 @@ public sealed class ConversationHistoryStore
 
     private static bool IsPersistable(ChatMessage message) =>
         message is not null &&
-        (message.Role.Equals("user", StringComparison.OrdinalIgnoreCase) ||
-         message.Role.Equals("assistant", StringComparison.OrdinalIgnoreCase)) &&
+        (string.Equals(message.Role, "user", StringComparison.OrdinalIgnoreCase) ||
+         string.Equals(message.Role, "assistant", StringComparison.OrdinalIgnoreCase)) &&
         !string.IsNullOrWhiteSpace(message.Content);
 }
