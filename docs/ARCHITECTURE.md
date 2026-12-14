@@ -24,7 +24,7 @@ This document describes the clean rebuild architecture. The current implementati
 9. Record action outcomes; never report success before the underlying operation confirms it.
 
 ## Verification
-The last verified Windows CI run completed with zero warnings. The core tests cover provider endpoint validation, local HTTP allowance, request authorization/endpoint, streamed response parsing and cancellation. The new UI streaming/cancel changes require a fresh CI run and manual Windows verification. The WPF UI and DPAPI settings still require manual runtime verification on Windows with a real provider account.
+Windows CI run #88 completed successfully: Release build succeeded with 0 warnings and all 9 core tests passed. Coverage includes provider endpoint validation, local HTTP allowance, request authorization/endpoint, streamed response parsing, omitted optional request settings and cancellation. The WPF UI and DPAPI settings still require manual runtime verification on Windows with a real provider account.
 
 ## Planned next
-Next: rerun CI on the streamed chat UI, verify it manually on Windows, add provider connectivity diagnostics, then persistent conversation history, encrypted memory and agent orchestration contracts.
+Next: manually verify streamed chat and DPAPI settings on Windows, add provider connectivity diagnostics, then persistent conversation history, encrypted memory and agent orchestration contracts.
