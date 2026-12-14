@@ -13,6 +13,7 @@ public partial class MainWindow : Window
     private readonly HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(90) };
     private readonly IChatClient _chatClient;
     private readonly ProviderSettingsStore _settingsStore = new();
+    private readonly ConversationHistoryStore _historyStore = new();
     private readonly ObservableCollection<ChatLine> _chatLines = new();
     private readonly List<ChatMessage> _conversation = new();
     private ChatProviderOptions? _providerOptions;
@@ -32,6 +33,17 @@ public partial class MainWindow : Window
             ModelBox.Text = _providerOptions.Model;
             SettingsStatusText.Text = "Provider settings loaded. The saved API key is encrypted for this Windows account.";
             ChatStatusText.Text = $"Provider configured: {_providerOptions.Model}. Send a message to begin.";
+        }
+
+        var restoredMessages = _historyStore.Load();
+        _conversation.AddRange(restoredMessages);
+        foreach (var message in restoredMessages)
+            _chatLines.Add(new ChatLine(message.Role.Equals("user", StringComparison.OrdinalIgnoreCase) ? "YOU" : "SHADOW", message.Content));
+
+        if (restoredMessages.Count > 0)
+        {
+            ChatStatusText.Text = $"Restored {restoredMessages.Count} messages from encrypted local chat history.";
+            ChatMessagesList.ScrollIntoView(_chatLines[^1]);
         }
     }
 
@@ -134,7 +146,9 @@ public partial class MainWindow : Window
 
             _conversation.Add(new ChatMessage("user", text));
             _conversation.Add(new ChatMessage("assistant", responseText.ToString()));
-            ChatStatusText.Text = $"Response received from {_providerOptions.Model}.";
+            ChatStatusText.Text = TrySaveConversationHistory()
+                ? $"Response received from {_providerOptions.Model}. Encrypted history saved."
+                : "Response received, but encrypted conversation history could not be saved.";
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
@@ -168,6 +182,45 @@ public partial class MainWindow : Window
             SendChatButton.IsEnabled = true;
             CancelChatButton.Visibility = Visibility.Collapsed;
             ChatMessagesList.ScrollIntoView(_chatLines[^1]);
+        }
+    }
+
+    private void ClearChatHistory_Click(object sender, RoutedEventArgs e)
+    {
+        if (_activeChatCancellation is not null)
+        {
+            ChatStatusText.Text = "Stop the active response before clearing conversation history.";
+            return;
+        }
+
+        try
+        {
+            _historyStore.Clear();
+            _conversation.Clear();
+            _chatLines.Clear();
+            ChatStatusText.Text = "Encrypted local conversation history cleared.";
+        }
+        catch (IOException)
+        {
+            ChatStatusText.Text = "Could not clear the local conversation history file.";
+        }
+        catch (UnauthorizedAccessException)
+        {
+            ChatStatusText.Text = "Windows denied access to the conversation history file.";
+        }
+    }
+
+    private bool TrySaveConversationHistory()
+    {
+        try
+        {
+            _historyStore.Save(_conversation);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or
+                                   System.Security.Cryptography.CryptographicException)
+        {
+            return false;
         }
     }
 
