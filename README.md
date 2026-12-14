@@ -8,7 +8,7 @@ SHADOW is a Windows desktop personal AI assistant being rebuilt as a unified, ag
 - Dark purple/blue command-center shell with Overview, AI Chat, Agents, Voice Studio, Memory, Computer Control, Files & Projects, and Settings navigation
 - Separate SHADOW.Core library with an OpenAI-compatible chat client abstraction
 - Streaming AI Chat UI with in-session conversation context and a Stop control
-- Provider settings for API base URL, model and key
+- Provider settings for API base URL, model and key, with a short-request connection test
 - API key protected locally with Windows DPAPI for the current Windows user
 - Standard-user launch manifest; the shell does not request administrator privileges
 - No mandatory discrete GPU dependency
@@ -18,7 +18,7 @@ SHADOW is a Windows desktop personal AI assistant being rebuilt as a unified, ag
 
 Open **Settings**, enter an OpenAI-compatible API base URL, model name and API key, then save. The default endpoint field is https://api.openai.com/v1; use a model name enabled for your provider account. The key is encrypted on the current Windows account and is not written into the repository.
 
-Open **AI Chat** and send a message. Responses stream into the conversation as they are generated; use **Stop** to cancel an in-flight response. Conversation history currently lasts only for the open app session. Persistent history and live-provider end-to-end verification remain future work.
+In **Settings**, use **Test connection** to send one short prompt and confirm that the configured endpoint and model return a response. This may incur a small provider charge. Save settings when ready.\n\nOpen **AI Chat** and send a message. Responses stream into the conversation as they are generated; use **Stop** to cancel an in-flight response. Conversation history currently lasts only for the open app session. Persistent history and live-provider end-to-end verification remain future work.
 
 ## Product architecture
 
@@ -41,7 +41,7 @@ dotnet test tests/SHADOW.Core.Tests/SHADOW.Core.Tests.csproj --configuration Rel
 dotnet run --project src/SHADOW/SHADOW.csproj
 ```
 
-GitHub Actions runs the Windows Release build and core tests. The latest verified Windows CI run (#88) built with 0 warnings and passed all 9 core tests. Coverage includes provider endpoint validation, streamed response parsing, request options and cancellation.
+GitHub Actions runs the Windows Release build and core tests. The latest verified Windows CI run (#96) built with 0 compiler warnings and passed all 9 core tests. Coverage includes provider endpoint validation, streamed response parsing, request options and cancellation.
 
 ## Honest implementation status
 
