@@ -19,7 +19,7 @@ public sealed class OpenAiCompatibleChatClientTests
 
             using var payload = await JsonDocument.ParseAsync(await request.Content!.ReadAsStreamAsync());
             Assert.True(payload.RootElement.GetProperty("stream").GetBoolean());
-            Assert.False(payload.RootElement.TryGetProperty("temperature", out _));
+            Assert.False(payload.RootElement.TryGetProperty("temperature", out var ignoredTemperature));
 
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
