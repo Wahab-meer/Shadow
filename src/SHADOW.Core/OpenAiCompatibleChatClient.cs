@@ -1,5 +1,7 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Runtime.CompilerServices;
+using System.Text;
 using System.Text.Json;
 
 namespace SHADOW.Core;
@@ -13,6 +15,21 @@ public sealed class OpenAiCompatibleChatClient(HttpClient httpClient) : IChatCli
         ChatProviderOptions options,
         CancellationToken cancellationToken = default)
     {
+        var content = new StringBuilder();
+        await foreach (var token in StreamAsync(request, options, cancellationToken))
+            content.Append(token);
+
+        if (content.Length == 0)
+            throw new InvalidOperationException("The AI provider returned an empty message.");
+
+        return new ChatResponse(content.ToString(), request.Model);
+    }
+
+    public async IAsyncEnumerable<string> StreamAsync(
+        ChatRequest request,
+        ChatProviderOptions options,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(options);
 
@@ -22,36 +39,51 @@ public sealed class OpenAiCompatibleChatClient(HttpClient httpClient) : IChatCli
         var endpoint = options.GetChatCompletionsUri();
         using var message = new HttpRequestMessage(HttpMethod.Post, endpoint);
         message.Headers.Authorization = new AuthenticationHeaderValue("Bearer", options.ApiKey);
+        message.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/event-stream"));
         message.Content = JsonContent.Create(new
         {
             model = string.IsNullOrWhiteSpace(request.Model) ? options.Model : request.Model,
             messages = request.Messages.Select(item => new { role = item.Role, content = item.Content }),
-            temperature = request.Temperature
+            temperature = request.Temperature,
+            stream = true
         }, options: JsonOptions);
 
         using var response = await httpClient.SendAsync(
             message,
             HttpCompletionOption.ResponseHeadersRead,
             cancellationToken);
-
         response.EnsureSuccessStatusCode();
 
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-        using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+        using var reader = new StreamReader(stream);
 
-        var root = document.RootElement;
-        var content = root.GetProperty("choices")[0]
-            .GetProperty("message")
-            .GetProperty("content")
-            .GetString();
+        while (await reader.ReadLineAsync(cancellationToken) is { } line)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
 
-        if (string.IsNullOrWhiteSpace(content))
-            throw new InvalidOperationException("The AI provider returned an empty message.");
+            if (!line.StartsWith("data:", StringComparison.Ordinal))
+                continue;
 
-        var model = root.TryGetProperty("model", out var modelElement)
-            ? modelElement.GetString() ?? request.Model
-            : request.Model;
+            var data = line[5..].Trim();
+            if (data.Length == 0)
+                continue;
+            if (data == "[DONE]")
+                yield break;
 
-        return new ChatResponse(content, model);
+            using var document = JsonDocument.Parse(data);
+            var root = document.RootElement;
+            if (!root.TryGetProperty("choices", out var choices) ||
+                choices.GetArrayLength() == 0)
+                continue;
+
+            var delta = choices[0].GetProperty("delta");
+            if (!delta.TryGetProperty("content", out var tokenElement) ||
+                tokenElement.ValueKind != JsonValueKind.String)
+                continue;
+
+            var token = tokenElement.GetString();
+            if (!string.IsNullOrEmpty(token))
+                yield return token;
+        }
     }
 }
