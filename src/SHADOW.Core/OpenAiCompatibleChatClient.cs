@@ -40,13 +40,16 @@ public sealed class OpenAiCompatibleChatClient(HttpClient httpClient) : IChatCli
         using var message = new HttpRequestMessage(HttpMethod.Post, endpoint);
         message.Headers.Authorization = new AuthenticationHeaderValue("Bearer", options.ApiKey);
         message.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/event-stream"));
-        message.Content = JsonContent.Create(new
+        var payload = new Dictionary<string, object?>
         {
-            model = string.IsNullOrWhiteSpace(request.Model) ? options.Model : request.Model,
-            messages = request.Messages.Select(item => new { role = item.Role, content = item.Content }),
-            temperature = request.Temperature,
-            stream = true
-        }, options: JsonOptions);
+            ["model"] = string.IsNullOrWhiteSpace(request.Model) ? options.Model : request.Model,
+            ["messages"] = request.Messages.Select(item => new { role = item.Role, content = item.Content }),
+            ["stream"] = true
+        };
+        if (request.Temperature is double temperature)
+            payload["temperature"] = temperature;
+
+        message.Content = JsonContent.Create(payload, options: JsonOptions);
 
         using var response = await httpClient.SendAsync(
             message,
