@@ -171,6 +171,56 @@ public partial class MainWindow : Window
         }
     }
 
+    private async void TestProviderConnection_Click(object sender, RoutedEventArgs e)
+    {
+        var apiKey = string.IsNullOrWhiteSpace(ApiKeyBox.Password)
+            ? _providerOptions?.ApiKey ?? string.Empty
+            : ApiKeyBox.Password.Trim();
+
+        try
+        {
+            var options = new ChatProviderOptions(
+                ApiBaseUrlBox.Text.Trim(),
+                ModelBox.Text.Trim(),
+                apiKey);
+            _ = options.GetChatCompletionsUri();
+
+            TestProviderConnectionButton.IsEnabled = false;
+            SettingsStatusText.Text = "Testing provider connection with a short request…";
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            var request = new ChatRequest(
+                options.Model,
+                [new ChatMessage("user", "Reply with exactly: OK.")]);
+            var response = await _chatClient.SendAsync(request, options, timeout.Token);
+
+            SettingsStatusText.Text = $"Connection successful. Model response: {response.Content}";
+        }
+        catch (ArgumentException ex)
+        {
+            SettingsStatusText.Text = ex.Message;
+        }
+        catch (HttpRequestException ex)
+        {
+            SettingsStatusText.Text = $"Connection failed: {ex.Message}";
+        }
+        catch (TaskCanceledException)
+        {
+            SettingsStatusText.Text = "Connection test timed out after 30 seconds. Check the network and provider status.";
+        }
+        catch (InvalidOperationException)
+        {
+            SettingsStatusText.Text = "The provider connected but returned an empty or unsupported response.";
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            SettingsStatusText.Text = "The provider returned data that could not be read as a chat response.";
+        }
+        finally
+        {
+            TestProviderConnectionButton.IsEnabled = true;
+        }
+    }
+
     private void SaveProviderSettings_Click(object sender, RoutedEventArgs e)
     {
         var apiKey = string.IsNullOrWhiteSpace(ApiKeyBox.Password)
