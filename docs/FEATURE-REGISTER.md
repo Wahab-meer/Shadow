@@ -2,7 +2,7 @@
 
 **Status legend:** Planned = not implemented; In progress = code exists but end-to-end verification remains; Implemented = complete implementation with appropriate verification; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Current baseline:** The new .NET 8 WPF app builds on Windows CI with zero warnings. The latest Windows CI run completed successfully; the core test suite now includes streaming and cancellation coverage. Manual launch and live provider verification on a user's Windows PC remain pending.
+**Current baseline:** The new .NET 8 WPF app builds on Windows CI with zero warnings. The latest Windows CI run (#88) completed successfully with a zero-warning Release build and 9 passing core tests, including streaming and cancellation coverage. Manual launch and live provider verification on a user's Windows PC remain pending.
 
 ## Desktop shell and experience
 - [x] .NET 8 WPF solution and Windows app entry point (Windows CI Release build passed)
@@ -13,7 +13,7 @@
 ## Core assistant
 - [~] OpenAI-compatible provider abstraction and chat-completions request/response client (core tests pass; live provider verification pending)
 - [~] AI Chat page with in-session conversation context (build passed; manual UI and live API verification pending)
-- [~] Streaming responses and cancellation (client and UI implemented; automated CI verification pending on this commit)
+- [~] Streaming responses and cancellation (client and UI implemented; 9 core tests pass in Windows CI; manual UI/provider verification pending)
 - [ ] Persistent conversation history
 - [ ] Universal Agent / main orchestrator
 - [ ] Specialist agents and skill routing
@@ -57,7 +57,7 @@
 ## Compatibility and delivery
 - [ ] Hardware capability detection without unnecessary GPU dependency
 - [ ] Windows compatibility matrix (x64 first; other architectures only when supported)
-- [~] Windows CI Release build and core tests (latest successful run predates the streaming UI update; rerun required for this commit)
+- [~] Windows CI Release build and 9 core tests (run #88 passed; manual Windows app verification remains pending)
 - [ ] Manual Windows startup, chat, settings and device verification
 - [ ] Installer, upgrade, repair, and uninstall verification
 
