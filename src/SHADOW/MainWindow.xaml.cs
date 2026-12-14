@@ -119,7 +119,12 @@ public partial class MainWindow : Window
             ChatStatusText.Text = "The request timed out. You can try again.";
             _chatLines.Add(new ChatLine("ERROR", "The request timed out before a response arrived."));
         }
-        catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException)
+        catch (InvalidOperationException)
+        {
+            ChatStatusText.Text = "The provider returned an unexpected response.";
+            _chatLines.Add(new ChatLine("ERROR", "The response could not be read. Check that the endpoint supports the chat-completions API."));
+        }
+        catch (System.Text.Json.JsonException)
         {
             ChatStatusText.Text = "The provider returned an unexpected response.";
             _chatLines.Add(new ChatLine("ERROR", "The response could not be read. Check that the endpoint supports the chat-completions API."));
@@ -149,9 +154,17 @@ public partial class MainWindow : Window
         {
             SettingsStatusText.Text = ex.Message;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.Cryptography.CryptographicException)
+        catch (IOException)
         {
             SettingsStatusText.Text = "Could not save encrypted settings. Check Windows account access and try again.";
+        }
+        catch (UnauthorizedAccessException)
+        {
+            SettingsStatusText.Text = "Could not save encrypted settings. Check Windows account access and try again.";
+        }
+        catch (System.Security.Cryptography.CryptographicException)
+        {
+            SettingsStatusText.Text = "Could not encrypt the API key on this Windows account.";
         }
     }
 
