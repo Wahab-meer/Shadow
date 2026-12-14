@@ -2,7 +2,7 @@
 
 **Status legend:** Planned = not implemented; In progress = code exists but end-to-end verification remains; Implemented = complete implementation with appropriate verification; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Current baseline:** Windows CI run #113 completed successfully. The Release build had 0 warnings and all 13 automated tests passed (9 core chat tests and 4 encrypted-storage tests). Manual launch and live provider verification on a user's Windows PC remain pending.
+**Current baseline:** Windows CI run #126 completed successfully. The Release build had 0 compiler warnings and all 17 automated tests passed (13 core chat/agent tests and 4 encrypted-storage tests). Manual launch and live provider verification on a user's Windows PC remain pending.
 
 ## Desktop shell and experience
 - [x] .NET 8 WPF solution and Windows app entry point (Windows CI Release build passed)
@@ -14,9 +14,10 @@
 ## Core assistant
 - [~] OpenAI-compatible provider abstraction and chat-completions client (core tests pass; live provider verification pending)
 - [~] AI Chat page with in-session conversation context (build passed; manual UI and live API verification pending)
-- [~] Streaming responses and cancellation (client and UI implemented; 9 core tests pass in Windows CI; manual UI/provider verification pending)
-- [ ] Universal Agent / main orchestrator
-- [ ] Specialist agents and skill routing
+- [~] Streaming responses and cancellation (client and UI implemented; 9 transport/provider tests pass; manual UI/provider verification pending)
+- [~] Agent registry and orchestrator contracts; chat is routed through the registered Conversation Agent (4 routing tests pass; intent-based specialist selection remains pending)
+- [ ] Universal Agent intent understanding and skill routing across specialist agents
+- [ ] Specialist agents for coding, research, files, browser, voice and creative work
 - [x] Provider URL/model/API key settings; API key encrypted with Windows DPAPI for current user
 - [ ] Offline/local model integration and resource-aware fallback
 - [ ] Character/personality configuration and persistence
@@ -58,7 +59,7 @@
 ## Compatibility and delivery
 - [ ] Hardware capability detection without unnecessary GPU dependency
 - [ ] Windows compatibility matrix (x64 first; other architectures only when supported)
-- [x] Windows CI Release build and 13 automated tests (run #113 passed with 0 compiler warnings)
+- [x] Windows CI Release build and 17 automated tests (run #126 passed with 0 compiler warnings)
 - [ ] Manual Windows startup, chat, settings and device verification
 - [ ] Installer, upgrade, repair, and uninstall verification
 
