@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     private readonly ObservableCollection<ChatLine> _chatLines = new();
     private readonly List<ChatMessage> _conversation = new();
     private ChatProviderOptions? _providerOptions;
+    private CancellationTokenSource? _activeChatCancellation;
 
     public MainWindow()
     {
@@ -51,7 +52,7 @@ public partial class MainWindow : Window
         PageSubtitle.Text = page switch
         {
             "Overview" => "Your workspace is ready. Choose a capability to get started.",
-            "AI Chat" => "Talk to your configured AI model. Your conversation stays in this session.",
+            "AI Chat" => "Talk to your configured AI model. Responses arrive as they are generated.",
             "Agents" => "The orchestrator and specialist-agent framework is the next development stage.",
             "Voice Studio" => "Speech input, speech output and wake-word services are planned for this workspace.",
             "Memory" => "Persistent local memory and privacy controls are planned for this workspace.",
@@ -69,10 +70,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private async void SendChat_Click(object sender, RoutedEventArgs e)
-    {
-        await SendChatAsync();
-    }
+    private async void SendChat_Click(object sender, RoutedEventArgs e) => await SendChatAsync();
 
     private async void ChatInput_KeyDown(object sender, KeyEventArgs e)
     {
@@ -83,10 +81,13 @@ public partial class MainWindow : Window
         }
     }
 
+    private void CancelChat_Click(object sender, RoutedEventArgs e) =>
+        _activeChatCancellation?.Cancel();
+
     private async Task SendChatAsync()
     {
         var text = ChatInputBox.Text.Trim();
-        if (text.Length == 0)
+        if (text.Length == 0 || _activeChatCancellation is not null)
             return;
 
         if (_providerOptions is null)
@@ -96,19 +97,50 @@ public partial class MainWindow : Window
         }
 
         ChatInputBox.Clear();
-        _conversation.Add(new ChatMessage("user", text));
         _chatLines.Add(new ChatLine("YOU", text));
         ChatMessagesList.ScrollIntoView(_chatLines[^1]);
-        ChatStatusText.Text = "SHADOW is waiting for the model response…";
+
+        using var cancellation = new CancellationTokenSource();
+        _activeChatCancellation = cancellation;
+        SendChatButton.IsEnabled = false;
+        CancelChatButton.Visibility = Visibility.Visible;
+        var responseIndex = -1;
+        var responseText = new System.Text.StringBuilder();
 
         try
         {
-            var request = new ChatRequest(_providerOptions.Model, _conversation.ToArray());
-            var response = await _chatClient.SendAsync(request, _providerOptions);
-            _conversation.Add(new ChatMessage("assistant", response.Content));
-            _chatLines.Add(new ChatLine("SHADOW", response.Content));
-            ChatMessagesList.ScrollIntoView(_chatLines[^1]);
-            ChatStatusText.Text = $"Response received from {response.Model}.";
+            ChatStatusText.Text = "SHADOW is generating a response…";
+            var requestMessages = _conversation.Append(new ChatMessage("user", text)).ToArray();
+            var request = new ChatRequest(_providerOptions.Model, requestMessages);
+
+            await foreach (var token in _chatClient.StreamAsync(request, _providerOptions, cancellation.Token))
+            {
+                responseText.Append(token);
+                if (responseIndex < 0)
+                {
+                    responseIndex = _chatLines.Count;
+                    _chatLines.Add(new ChatLine("SHADOW", token));
+                }
+                else
+                {
+                    _chatLines[responseIndex] = new ChatLine("SHADOW", responseText.ToString());
+                }
+
+                ChatMessagesList.ScrollIntoView(_chatLines[responseIndex]);
+            }
+
+            if (responseText.Length == 0)
+                throw new InvalidOperationException("The AI provider returned an empty message.");
+
+            _conversation.Add(new ChatMessage("user", text));
+            _conversation.Add(new ChatMessage("assistant", responseText.ToString()));
+            ChatStatusText.Text = $"Response received from {_providerOptions.Model}.";
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        {
+            if (responseIndex >= 0)
+                _chatLines[responseIndex] = new ChatLine("SYSTEM", "Response cancelled.");
+            ChatStatusText.Text = "Generation cancelled. You can send another message.";
         }
         catch (HttpRequestException ex)
         {
@@ -122,13 +154,20 @@ public partial class MainWindow : Window
         }
         catch (InvalidOperationException)
         {
-            ChatStatusText.Text = "The provider returned an unexpected response.";
-            _chatLines.Add(new ChatLine("ERROR", "The response could not be read. Check that the endpoint supports the chat-completions API."));
+            ChatStatusText.Text = "The provider returned an unexpected or empty response.";
+            _chatLines.Add(new ChatLine("ERROR", "The response could not be read. Check that the endpoint supports the chat-completions streaming API."));
         }
         catch (System.Text.Json.JsonException)
         {
             ChatStatusText.Text = "The provider returned an unexpected response.";
-            _chatLines.Add(new ChatLine("ERROR", "The response could not be read. Check that the endpoint supports the chat-completions API."));
+            _chatLines.Add(new ChatLine("ERROR", "The response could not be read. Check that the endpoint supports the chat-completions streaming API."));
+        }
+        finally
+        {
+            _activeChatCancellation = null;
+            SendChatButton.IsEnabled = true;
+            CancelChatButton.Visibility = Visibility.Collapsed;
+            ChatMessagesList.ScrollIntoView(_chatLines[^1]);
         }
     }
 
@@ -171,6 +210,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        _activeChatCancellation?.Cancel();
         _httpClient.Dispose();
         base.OnClosed(e);
     }
