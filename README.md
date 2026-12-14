@@ -7,18 +7,18 @@ SHADOW is a Windows desktop personal AI assistant being rebuilt as a unified, ag
 - .NET 8 WPF Windows desktop solution (SHADOW.sln)
 - Dark purple/blue command-center shell with Overview, AI Chat, Agents, Voice Studio, Memory, Computer Control, Files & Projects, and Settings navigation
 - Separate SHADOW.Core library with an OpenAI-compatible chat client abstraction
-- Initial request/response chat UI with in-session conversation context
+- Streaming AI Chat UI with in-session conversation context and a Stop control
 - Provider settings for API base URL, model and key
 - API key protected locally with Windows DPAPI for the current Windows user
 - Standard-user launch manifest; the shell does not request administrator privileges
 - No mandatory discrete GPU dependency
-- Windows CI Release build and seven passing core tests
+- Windows CI Release build and automated core tests (latest count recorded in CI)
 
 ## Provider setup
 
 Open **Settings**, enter an OpenAI-compatible API base URL, model name and API key, then save. The default endpoint field is https://api.openai.com/v1; use a model name enabled for your provider account. The key is encrypted on the current Windows account and is not written into the repository.
 
-Open **AI Chat** and send a message. This initial version uses non-streaming chat completions; streaming, cancellation, persistent conversation history and live-provider end-to-end verification remain future work.
+Open **AI Chat** and send a message. Responses stream into the conversation as they are generated; use **Stop** to cancel an in-flight response. Conversation history currently lasts only for the open app session. Persistent history and live-provider end-to-end verification remain future work.
 
 ## Product architecture
 
@@ -41,11 +41,11 @@ dotnet test tests/SHADOW.Core.Tests/SHADOW.Core.Tests.csproj --configuration Rel
 dotnet run --project src/SHADOW/SHADOW.csproj
 ```
 
-GitHub Actions runs the Windows Release build and core tests. The current verified run built with zero warnings and passed all seven tests.
+GitHub Actions runs the Windows Release build and core tests. The latest recorded Windows CI run built with zero warnings and passed its build and test jobs. The core tests cover provider endpoint validation, request/response parsing, streamed chunks and cancellation.
 
 ## Honest implementation status
 
-This is an early working foundation, **not a feature-complete assistant**. Live provider use still needs manual verification with a real account key. Streaming, persistent memory, Urdu/English speech recognition and synthesis, wake word, orchestrator and specialist agents, browser automation, permissioned desktop control, coding workflows, hardware compatibility testing and signed installer packaging remain pending.
+This is an early working foundation, **not a feature-complete assistant**. Live provider use still needs manual verification with a real account key. Persistent memory, Urdu/English speech recognition and synthesis, wake word, orchestrator and specialist agents, browser automation, permissioned desktop control, coding workflows, hardware compatibility testing and signed installer packaging remain pending.
 
 No capability should be described as complete until its implementation and tests are recorded. See:
 
