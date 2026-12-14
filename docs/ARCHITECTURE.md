@@ -1,11 +1,11 @@
 # SHADOW Architecture
 
-This document describes the clean rebuild architecture. The current implementation includes the WPF shell, a small provider-neutral core library, a non-streaming OpenAI-compatible chat client, and DPAPI-protected provider settings. Other capabilities remain planned.
+This document describes the clean rebuild architecture. The current implementation includes the WPF shell, a small provider-neutral core library, an OpenAI-compatible streaming chat client, and DPAPI-protected provider settings. Other capabilities remain planned.
 
 ## Layers
 - **Desktop shell (implemented foundation):** WPF window, navigation, visual theme, AI Chat page and provider Settings page.
 - **Core contracts (implemented):** chat message/request/response models and the IChatClient abstraction.
-- **Provider adapter (implemented foundation):** OpenAI-compatible chat-completions HTTP client with URL validation, cancellation token support and response parsing.
+- **Provider adapter (implemented foundation):** OpenAI-compatible chat-completions HTTP client using server-sent events, URL validation, cancellation tokens and response parsing.
 - **Provider settings (implemented):** API base URL, model and API key; key is encrypted using Windows DPAPI CurrentUser before local persistence.
 - **Orchestrator (planned):** interprets user intent, selects skills/agents, manages context, requests approvals and coordinates results.
 - **Specialist agents (planned):** focused capabilities such as programming, browser operations, file workflows, voice and creative production.
@@ -24,7 +24,7 @@ This document describes the clean rebuild architecture. The current implementati
 9. Record action outcomes; never report success before the underlying operation confirms it.
 
 ## Verification
-The current Windows CI Release build completed with zero warnings. The SHADOW.Core test project passed seven tests covering provider endpoint validation, local HTTP allowance, request authorization/endpoint and response parsing. The WPF UI and DPAPI settings still require manual runtime verification on Windows with a real provider account.
+The last verified Windows CI run completed with zero warnings. The core tests cover provider endpoint validation, local HTTP allowance, request authorization/endpoint, streamed response parsing and cancellation. The new UI streaming/cancel changes require a fresh CI run and manual Windows verification. The WPF UI and DPAPI settings still require manual runtime verification on Windows with a real provider account.
 
 ## Planned next
-Add provider connectivity diagnostics, streaming and cancellation, persistent conversation history, then encrypted memory and the agent orchestration contracts.
+Next: rerun CI on the streamed chat UI, verify it manually on Windows, add provider connectivity diagnostics, then persistent conversation history, encrypted memory and agent orchestration contracts.
