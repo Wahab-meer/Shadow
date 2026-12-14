@@ -72,9 +72,10 @@
      </ListBox>
     </Border>
     <Border Grid.Row="2" Background="#171B2C" CornerRadius="14" Padding="10">
-     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <TextBox x:Name="ChatInputBox" Grid.Column="0" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48" MaxHeight="120" VerticalScrollBarVisibility="Auto" Background="#20263B" Foreground="{StaticResource TextBrush}" BorderThickness="0" Padding="12" FontSize="13" VerticalContentAlignment="Center" KeyDown="ChatInput_KeyDown"/>
-      <Button Grid.Column="1" Content="Send  →" Background="#7665E8" Padding="20,12" Margin="10,0,0,0" VerticalAlignment="Bottom" Click="SendChat_Click"/>
+      <Button x:Name="SendChatButton" Grid.Column="1" Content="Send  →" Background="#7665E8" Padding="20,12" Margin="10,0,0,0" VerticalAlignment="Bottom" Click="SendChat_Click"/>
+      <Button x:Name="CancelChatButton" Grid.Column="2" Content="Stop" Background="#9A4058" Padding="16,12" Margin="8,0,0,0" VerticalAlignment="Bottom" Visibility="Collapsed" Click="CancelChat_Click"/>
      </Grid>
     </Border>
    </Grid>
