@@ -10,16 +10,19 @@ A stage advances only with recorded evidence. This is a clean rebuild because th
 ## Stage 1 — Desktop application foundation
 - [x] Create a new .NET 8 WPF solution and Windows application project
 - [x] Add initial dark command-center shell and section navigation
-- [x] Update project records to distinguish implemented shell from planned features
-- [ ] Pass Windows Release build in GitHub Actions
+- [x] Add Windows CI Release build
+- [x] Add SHADOW.Core automated tests (7 passing)
+- [x] Pass Windows Release build with zero warnings
 - [ ] Run the app on Windows and verify startup, layout, navigation and resize behavior
-- [ ] Add automated test project and baseline checks
 
 ## Stage 2 — Core assistant
-- [ ] Settings and secure provider configuration
-- [ ] Functional AI chat with streaming, cancellation and conversation history
-- [ ] Provider abstraction and explicit online/offline capability status
-- [ ] Local encrypted memory, backup and recovery
+- [x] Add provider-neutral chat contracts and OpenAI-compatible HTTP client
+- [x] Add provider settings UI and DPAPI-protected API key storage
+- [~] Add initial non-streaming AI Chat UI with in-session context (build passed; live provider/UI manual verification pending)
+- [ ] Add live provider connectivity diagnostics and actionable error states
+- [ ] Add streaming, cancellation and persistent conversation history
+- [ ] Add explicit online/offline provider selection and local model integration
+- [ ] Add local encrypted memory, backup and recovery
 
 ## Stage 3 — Voice and language
 - [ ] Urdu-script, Roman Urdu, English and mixed-language input handling
@@ -38,7 +41,7 @@ A stage advances only with recorded evidence. This is a clean rebuild because th
 - [ ] Add external services and device integrations incrementally
 
 ## Stage 6 — Quality, compatibility and release
-- [ ] Automated unit, integration and workflow tests
+- [ ] Add integration and workflow tests for end-to-end capabilities
 - [ ] Test Windows 11 x64 on low-resource and representative ordinary PCs
 - [ ] Verify installer, upgrade, repair and uninstall on a clean Windows machine
 - [ ] Publish only verified installers with release notes and checksums
