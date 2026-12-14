@@ -6,4 +6,9 @@ public interface IChatClient
         ChatRequest request,
         ChatProviderOptions options,
         CancellationToken cancellationToken = default);
+
+    IAsyncEnumerable<string> StreamAsync(
+        ChatRequest request,
+        ChatProviderOptions options,
+        CancellationToken cancellationToken = default);
 }
