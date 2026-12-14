@@ -11,18 +11,19 @@ A stage advances only with recorded evidence. This is a clean rebuild because th
 - [x] Create a new .NET 8 WPF solution and Windows application project
 - [x] Add initial dark command-center shell and section navigation
 - [x] Add Windows CI Release build
-- [x] Add SHADOW.Core automated tests (7 passing)
-- [x] Pass Windows Release build with zero warnings
+- [x] Add SHADOW.Core automated tests (9 passing) and DPAPI storage tests (4 passing)
+- [x] Pass Windows Release build with zero compiler warnings
 - [ ] Run the app on Windows and verify startup, layout, navigation and resize behavior
 
-## Stage 2 — Core assistant
-- [x] Add provider-neutral chat contracts and OpenAI-compatible HTTP client
+## Stage 2 — Core assistant and local conversation data
+- [x] Add provider-neutral chat contracts and OpenAI-compatible streaming client
 - [x] Add provider settings UI and DPAPI-protected API key storage
-- [~] Add initial non-streaming AI Chat UI with in-session context (build passed; live provider/UI manual verification pending)
-- [ ] Add live provider connectivity diagnostics and actionable error states
-- [ ] Add streaming, cancellation and persistent conversation history
+- [x] Add streamed AI Chat UI and cancellation control (automated tests pass; manual UI verification pending)
+- [x] Add short-request provider connectivity diagnostic (build passed; live account test pending)
+- [x] Add DPAPI-encrypted local conversation history, restore and confirmed clear action (4 storage tests pass)
+- [ ] Add live provider verification with a real account key
+- [ ] Add user-controlled semantic memory, backup and recovery
 - [ ] Add explicit online/offline provider selection and local model integration
-- [ ] Add local encrypted memory, backup and recovery
 
 ## Stage 3 — Voice and language
 - [ ] Urdu-script, Roman Urdu, English and mixed-language input handling
