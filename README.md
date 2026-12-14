@@ -6,8 +6,8 @@ SHADOW is a Windows desktop personal AI assistant being rebuilt as a unified, ag
 
 - .NET 8 WPF Windows desktop solution (SHADOW.sln)
 - Dark purple/blue command-center shell with Overview, AI Chat, Agents, Voice Studio, Memory, Computer Control, Files & Projects, and Settings navigation
-- Separate SHADOW.Core library with an OpenAI-compatible chat client abstraction
-- Streaming AI Chat UI with in-session conversation context and a Stop control
+- Separate SHADOW.Core library with provider-neutral chat and agent contracts
+- AI Chat streams responses through an agent registry and orchestrator to the Conversation Agent; specialist-agent routing is still in development
 - Provider settings for API base URL, model and key, with a short-request connection test
 - API key and local conversation history protected with Windows DPAPI for the current Windows user
 - Conversation history restores across launches, retains up to 200 messages and can be cleared with confirmation
@@ -20,11 +20,11 @@ Open **Settings**, enter an OpenAI-compatible API base URL, model name and API k
 
 In **Settings**, use **Test connection** to send one short prompt and confirm that the configured endpoint and model return a response. This may incur a small provider charge.
 
-Open **AI Chat** and send a message. Responses stream into the conversation as they are generated; use **Stop** to cancel an in-flight response. Completed conversations are stored locally in encrypted form. Use **Clear history** to remove the saved conversation history; SHADOW asks for confirmation first.
+Open **AI Chat** and send a message. Responses stream into the conversation as they are generated; use **Stop** to cancel an in-flight response. Completed exchanges are stored locally in encrypted form. Use **Clear history** to remove the saved conversation history; SHADOW asks for confirmation first.
 
 ## Product architecture
 
-The intended design is a central orchestrator coordinating specialist capabilities: conversation, voice, memory, coding, browser automation and desktop automation. Each capability will be implemented behind a clear service boundary and tracked in the feature register.
+The intended design is a central orchestrator coordinating specialist capabilities: conversation, voice, memory, coding, browser automation and desktop automation. The current orchestrator spine routes the chat experience through a registered Conversation Agent; other specialist agents and intent-based skill routing are planned.
 
 Actions that can affect the user's computer or external accounts must use scoped permissions, previews and user confirmation. SHADOW must not claim an action succeeded unless the underlying operation reports success.
 
@@ -43,11 +43,11 @@ dotnet test SHADOW.sln --configuration Release
 dotnet run --project src/SHADOW/SHADOW.csproj
 ```
 
-The latest verified Windows CI run (#113) built with 0 compiler warnings and passed all 13 automated tests: 9 core chat tests and 4 encrypted-storage tests. The WPF interface and live provider still need manual testing on a real Windows PC with a provider account.
+The latest verified Windows CI run (#126) built with 0 compiler warnings and passed all 17 automated tests: 13 core chat/agent tests and 4 encrypted-storage tests. The WPF interface and live provider still need manual testing on a real Windows PC with a provider account.
 
 ## Honest implementation status
 
-This is an early working foundation, **not a feature-complete assistant**. Long-term user-controlled memory, Urdu/English speech recognition and synthesis, wake word, orchestrator and specialist agents, browser automation, permissioned desktop control, coding workflows, hardware compatibility testing and signed installer packaging remain pending.
+This is an early working foundation, **not a feature-complete assistant**. Intent-based routing to specialist agents, user-controlled semantic memory, Urdu/English speech recognition and synthesis, wake word, browser automation, permissioned desktop control, coding workflows, hardware compatibility testing and signed installer packaging remain pending.
 
 No capability should be described as complete until its implementation and tests are recorded. See:
 
