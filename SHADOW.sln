@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SHADOW.Core", "src\SHADOW.C
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SHADOW.Core.Tests", "tests\SHADOW.Core.Tests\SHADOW.Core.Tests.csproj", "{C5B7F59C-9E73-4CA6-B036-2EECBC0B1203}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SHADOW.Storage.Tests", "tests\SHADOW.Storage.Tests\SHADOW.Storage.Tests.csproj", "{D6C8F6AD-AF84-4DB7-9C15-3F0DCC1A2404}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,5 +28,9 @@ Global
 		{C5B7F59C-9E73-4CA6-B036-2EECBC0B1203}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C5B7F59C-9E73-4CA6-B036-2EECBC0B1203}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C5B7F59C-9E73-4CA6-B036-2EECBC0B1203}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D6C8F6AD-AF84-4DB7-9C15-3F0DCC1A2404}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6C8F6AD-AF84-4DB7-9C15-3F0DCC1A2404}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D6C8F6AD-AF84-4DB7-9C15-3F0DCC1A2404}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D6C8F6AD-AF84-4DB7-9C15-3F0DCC1A2404}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
