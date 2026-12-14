@@ -92,7 +92,11 @@
        <TextBox x:Name="ModelBox" Text="gpt-4o-mini" Background="#20263B" Foreground="{StaticResource TextBrush}" BorderThickness="0" Padding="12" FontSize="13" Margin="0,0,0,14"/>
        <TextBlock Text="API key" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
        <PasswordBox x:Name="ApiKeyBox" Background="#20263B" Foreground="{StaticResource TextBrush}" BorderThickness="0" Padding="12" FontSize="13" Margin="0,0,0,16"/>
-       <Button Content="Save provider settings" Background="#7665E8" HorizontalAlignment="Left" Padding="18,12" Click="SaveProviderSettings_Click"/>
+       <StackPanel Orientation="Horizontal">
+        <Button Content="Save settings" Background="#7665E8" HorizontalAlignment="Left" Padding="18,12" Click="SaveProviderSettings_Click"/>
+        <Button x:Name="TestProviderConnectionButton" Content="Test connection" Background="#303956" HorizontalAlignment="Left" Padding="18,12" Margin="10,0,0,0" Click="TestProviderConnection_Click"/>
+       </StackPanel>
+       <TextBlock Text="Connection test sends one short prompt and may incur a small provider charge." Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,9,0,0"/>
        <TextBlock x:Name="SettingsStatusText" Text="No provider configured yet." Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,12,0,0"/>
       </StackPanel>
      </Border>
