@@ -12,7 +12,7 @@ SHADOW is a Windows desktop personal AI assistant being rebuilt as a unified, ag
 - API key protected locally with Windows DPAPI for the current Windows user
 - Standard-user launch manifest; the shell does not request administrator privileges
 - No mandatory discrete GPU dependency
-- Windows CI Release build and automated core tests (latest count recorded in CI)
+- Windows CI Release build and nine passing core tests
 
 ## Provider setup
 
@@ -41,7 +41,7 @@ dotnet test tests/SHADOW.Core.Tests/SHADOW.Core.Tests.csproj --configuration Rel
 dotnet run --project src/SHADOW/SHADOW.csproj
 ```
 
-GitHub Actions runs the Windows Release build and core tests. The latest recorded Windows CI run built with zero warnings and passed its build and test jobs. The core tests cover provider endpoint validation, request/response parsing, streamed chunks and cancellation.
+GitHub Actions runs the Windows Release build and core tests. The latest verified Windows CI run (#88) built with 0 warnings and passed all 9 core tests. Coverage includes provider endpoint validation, streamed response parsing, request options and cancellation.
 
 ## Honest implementation status
 
