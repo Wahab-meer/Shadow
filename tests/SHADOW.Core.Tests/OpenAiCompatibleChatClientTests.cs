@@ -1,6 +1,7 @@
 using Xunit;
 using System.Net;
 using System.Text;
+using System.Text.Json;
 using SHADOW.Core;
 
 namespace SHADOW.Core.Tests;
@@ -8,20 +9,26 @@ namespace SHADOW.Core.Tests;
 public sealed class OpenAiCompatibleChatClientTests
 {
     [Fact]
-    public async Task SendsChatRequestAndParsesAssistantResponse()
+    public async Task StreamsChatChunksAndParsesAssistantResponse()
     {
-        var handler = new StubHandler((request, _) =>
+        var handler = new StubHandler(async (request, _) =>
         {
             Assert.Equal(HttpMethod.Post, request.Method);
             Assert.Equal("Bearer test-key", request.Headers.Authorization?.ToString());
             Assert.Equal("https://api.example.com/v1/chat/completions", request.RequestUri?.ToString());
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+
+            using var payload = await JsonDocument.ParseAsync(await request.Content!.ReadAsStreamAsync());
+            Assert.True(payload.RootElement.GetProperty("stream").GetBoolean());
+
+            return new HttpResponseMessage(HttpStatusCode.OK)
             {
                 Content = new StringContent(
-                    """{"model":"test-model","choices":[{"message":{"content":"Assalam-o-alaikum!"}}]}""",
+                    "data: {\"choices\":[{\"delta\":{\"content\":\"Assalam\"}}]}\n\n" +
+                    "data: {\"choices\":[{\"delta\":{\"content\":\"-o-alaikum!\"}}]}\n\n" +
+                    "data: [DONE]\n\n",
                     Encoding.UTF8,
-                    "application/json")
-            });
+                    "text/event-stream")
+            };
         });
 
         using var http = new HttpClient(handler);
@@ -45,6 +52,23 @@ public sealed class OpenAiCompatibleChatClientTests
 
         await Assert.ThrowsAsync<ArgumentException>(() =>
             client.SendAsync(new ChatRequest("model", []), options));
+    }
+
+    [Fact]
+    public async Task HonorsCancellationBeforeSending()
+    {
+        using var http = new HttpClient(new StubHandler((_, _) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK))));
+        var client = new OpenAiCompatibleChatClient(http);
+        var options = new ChatProviderOptions("https://api.example.com/v1", "model", "key");
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            client.SendAsync(
+                new ChatRequest("model", [new ChatMessage("user", "hello")]),
+                options,
+                cancellation.Token));
     }
 
     private sealed class StubHandler(
