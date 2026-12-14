@@ -11,7 +11,7 @@ A stage advances only with recorded evidence. This is a clean rebuild because th
 - [x] Create a new .NET 8 WPF solution and Windows application project
 - [x] Add initial dark command-center shell and section navigation
 - [x] Add Windows CI Release build
-- [x] Add SHADOW.Core automated tests (9 passing) and DPAPI storage tests (4 passing)
+- [x] Add SHADOW.Core tests (13 passing) and DPAPI storage tests (4 passing)
 - [x] Pass Windows Release build with zero compiler warnings
 - [ ] Run the app on Windows and verify startup, layout, navigation and resize behavior
 
@@ -32,7 +32,8 @@ A stage advances only with recorded evidence. This is a clean rebuild because th
 - [ ] Wake word as an optional service
 
 ## Stage 4 — Orchestrator and specialist agents
-- [ ] Define typed agent/skill contracts and orchestrator
+- [x] Add typed agent contracts, registry and orchestrator dispatch; chat uses the Conversation Agent
+- [ ] Add intent-based routing and specialist agent selection
 - [ ] Add coding, research, file, browser and creative specialist agents
 - [ ] Add task progress, cancellation, audit trail and recovery
 
