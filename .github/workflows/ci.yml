@@ -28,28 +28,31 @@ jobs:
   dotnet-build:
     name: .NET build and tests
     runs-on: windows-latest
-    if: ${{ hashFiles('**/*.sln', '**/*.slnx') != '' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Set up .NET
+      - name: Set up .NET 8
+        if: ${{ hashFiles('**/*.sln', '**/*.slnx') != '' }}
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
       - name: Build solution
+        if: ${{ hashFiles('**/*.sln', '**/*.slnx') != '' }}
         shell: pwsh
         run: |
           $solution = Get-ChildItem -Path . -Recurse -Include *.sln,*.slnx | Select-Object -First 1
           if (-not $solution) { throw "No solution file found; build cannot run." }
           dotnet build $solution.FullName --configuration Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run tests
+        if: ${{ hashFiles('**/*Tests.csproj') != '' }}
         shell: pwsh
         run: |
           $projects = Get-ChildItem -Path . -Recurse -Filter *Tests.csproj
-          if ($projects.Count -eq 0) {
-            Write-Host "No test projects found; no test execution was possible."
-          } else {
-            foreach ($project in $projects) {
-              dotnet test $project.FullName --configuration Release
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            }
+          foreach ($project in $projects) {
+            dotnet test $project.FullName --configuration Release
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+      - name: Explain skipped build
+        if: ${{ hashFiles('**/*.sln', '**/*.slnx') == '' }}
+        shell: pwsh
+        run: Write-Host "No .NET solution exists in this repository yet; application build is not applicable until source import."
