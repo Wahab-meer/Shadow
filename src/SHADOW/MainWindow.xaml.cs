@@ -1,6 +1,7 @@
 using System.IO;
 using System.Collections.ObjectModel;
 using System.Net.Http;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -12,6 +13,7 @@ public partial class MainWindow : Window
 {
     private readonly HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(90) };
     private readonly IChatClient _chatClient;
+    private readonly AgentOrchestrator _orchestrator;
     private readonly ProviderSettingsStore _settingsStore = new();
     private readonly ConversationHistoryStore _historyStore = new();
     private readonly ObservableCollection<ChatLine> _chatLines = new();
@@ -25,6 +27,10 @@ public partial class MainWindow : Window
 
         _chatClient = new OpenAiCompatibleChatClient(_httpClient);
         _providerOptions = _settingsStore.Load();
+
+        var agentRegistry = new AgentRegistry();
+        agentRegistry.Register(new ConversationAgent(_chatClient, () => _providerOptions));
+        _orchestrator = new AgentOrchestrator(agentRegistry);
         ChatMessagesList.ItemsSource = _chatLines;
 
         if (_providerOptions is not null)
@@ -122,10 +128,9 @@ public partial class MainWindow : Window
         try
         {
             ChatStatusText.Text = "SHADOW is generating a response…";
-            var requestMessages = _conversation.Append(new ChatMessage("user", text)).ToArray();
-            var request = new ChatRequest(_providerOptions.Model, requestMessages);
+            var request = new AgentRequest(text, _conversation.ToArray(), "conversation");
 
-            await foreach (var token in _chatClient.StreamAsync(request, _providerOptions, cancellation.Token))
+            await foreach (var token in _orchestrator.StreamAsync(request, cancellation.Token))
             {
                 responseText.Append(token);
                 if (responseIndex < 0)
@@ -324,6 +329,35 @@ public partial class MainWindow : Window
         _activeChatCancellation?.Cancel();
         _httpClient.Dispose();
         base.OnClosed(e);
+    }
+
+    private sealed class ConversationAgent(
+        IChatClient chatClient,
+        Func<ChatProviderOptions?> getProviderOptions) : IAgent
+    {
+        public AgentDescriptor Descriptor { get; } = new(
+            "conversation",
+            "Conversation Agent",
+            "Handles general chat using the configured AI model.");
+
+        public bool CanHandle(AgentRequest request) =>
+            !string.IsNullOrWhiteSpace(request.Input);
+
+        public async IAsyncEnumerable<string> ExecuteAsync(
+            AgentRequest request,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            var options = getProviderOptions()
+                ?? throw new InvalidOperationException("No AI provider is configured.");
+
+            var messages = request.History
+                .Append(new ChatMessage("user", request.Input))
+                .ToArray();
+            var chatRequest = new ChatRequest(options.Model, messages);
+
+            await foreach (var token in chatClient.StreamAsync(chatRequest, options, cancellationToken))
+                yield return token;
+        }
     }
 
     private sealed record ChatLine(string Role, string Content);
