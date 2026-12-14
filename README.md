@@ -9,16 +9,18 @@ SHADOW is a Windows desktop personal AI assistant being rebuilt as a unified, ag
 - Separate SHADOW.Core library with an OpenAI-compatible chat client abstraction
 - Streaming AI Chat UI with in-session conversation context and a Stop control
 - Provider settings for API base URL, model and key, with a short-request connection test
-- API key protected locally with Windows DPAPI for the current Windows user
+- API key and local conversation history protected with Windows DPAPI for the current Windows user
+- Conversation history restores across launches, retains up to 200 messages and can be cleared with confirmation
 - Standard-user launch manifest; the shell does not request administrator privileges
 - No mandatory discrete GPU dependency
-- Windows CI Release build and nine passing core tests
 
 ## Provider setup
 
 Open **Settings**, enter an OpenAI-compatible API base URL, model name and API key, then save. The default endpoint field is https://api.openai.com/v1; use a model name enabled for your provider account. The key is encrypted on the current Windows account and is not written into the repository.
 
-In **Settings**, use **Test connection** to send one short prompt and confirm that the configured endpoint and model return a response. This may incur a small provider charge. Save settings when ready.\n\nOpen **AI Chat** and send a message. Responses stream into the conversation as they are generated; use **Stop** to cancel an in-flight response. Conversation history currently lasts only for the open app session. Persistent history and live-provider end-to-end verification remain future work.
+In **Settings**, use **Test connection** to send one short prompt and confirm that the configured endpoint and model return a response. This may incur a small provider charge.
+
+Open **AI Chat** and send a message. Responses stream into the conversation as they are generated; use **Stop** to cancel an in-flight response. Completed conversations are stored locally in encrypted form. Use **Clear history** to remove the saved conversation history; SHADOW asks for confirmation first.
 
 ## Product architecture
 
@@ -37,15 +39,15 @@ On Windows with the .NET 8 SDK:
 ```powershell
 dotnet restore SHADOW.sln
 dotnet build SHADOW.sln --configuration Release
-dotnet test tests/SHADOW.Core.Tests/SHADOW.Core.Tests.csproj --configuration Release
+dotnet test SHADOW.sln --configuration Release
 dotnet run --project src/SHADOW/SHADOW.csproj
 ```
 
-GitHub Actions runs the Windows Release build and core tests. The latest verified Windows CI run (#96) built with 0 compiler warnings and passed all 9 core tests. Coverage includes provider endpoint validation, streamed response parsing, request options and cancellation.
+The latest verified Windows CI run (#113) built with 0 compiler warnings and passed all 13 automated tests: 9 core chat tests and 4 encrypted-storage tests. The WPF interface and live provider still need manual testing on a real Windows PC with a provider account.
 
 ## Honest implementation status
 
-This is an early working foundation, **not a feature-complete assistant**. Live provider use still needs manual verification with a real account key. Persistent memory, Urdu/English speech recognition and synthesis, wake word, orchestrator and specialist agents, browser automation, permissioned desktop control, coding workflows, hardware compatibility testing and signed installer packaging remain pending.
+This is an early working foundation, **not a feature-complete assistant**. Long-term user-controlled memory, Urdu/English speech recognition and synthesis, wake word, orchestrator and specialist agents, browser automation, permissioned desktop control, coding workflows, hardware compatibility testing and signed installer packaging remain pending.
 
 No capability should be described as complete until its implementation and tests are recorded. See:
 
