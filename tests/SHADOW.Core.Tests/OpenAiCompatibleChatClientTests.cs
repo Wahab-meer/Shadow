@@ -19,6 +19,7 @@ public sealed class OpenAiCompatibleChatClientTests
 
             using var payload = await JsonDocument.ParseAsync(await request.Content!.ReadAsStreamAsync());
             Assert.True(payload.RootElement.GetProperty("stream").GetBoolean());
+            Assert.False(payload.RootElement.TryGetProperty("temperature", out _));
 
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
@@ -40,6 +41,32 @@ public sealed class OpenAiCompatibleChatClientTests
 
         Assert.Equal("Assalam-o-alaikum!", result.Content);
         Assert.Equal("test-model", result.Model);
+    }
+
+
+    [Fact]
+    public async Task CancelsAnInFlightProviderRequest()
+    {
+        var requestStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var http = new HttpClient(new StubHandler(async (_, token) =>
+        {
+            requestStarted.SetResult();
+            await Task.Delay(Timeout.InfiniteTimeSpan, token);
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        }));
+        var client = new OpenAiCompatibleChatClient(http);
+        var options = new ChatProviderOptions("https://api.example.com/v1", "model", "key");
+        using var cancellation = new CancellationTokenSource();
+        await using var response = client.StreamAsync(
+            new ChatRequest("model", [new ChatMessage("user", "hello")]),
+            options,
+            cancellation.Token).GetAsyncEnumerator();
+
+        var pendingRead = response.MoveNextAsync().AsTask();
+        await requestStarted.Task.WaitAsync(TimeSpan.FromSeconds(2));
+        await cancellation.CancelAsync();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => pendingRead);
     }
 
     [Fact]
