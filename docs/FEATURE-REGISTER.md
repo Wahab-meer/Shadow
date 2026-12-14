@@ -2,7 +2,7 @@
 
 **Status legend:** Planned = not implemented; In progress = code exists but end-to-end verification remains; Implemented = complete implementation with appropriate verification; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Current baseline:** The new .NET 8 WPF app builds on Windows CI with zero warnings. The latest Windows CI run completed successfully; the core test suite now includes streaming and cancellation coverage. Manual launch and live provider verification on a user's Windows PC remain pending. Manual launch and live provider verification on a user's Windows PC remain pending.
+**Current baseline:** The new .NET 8 WPF app builds on Windows CI with zero warnings. The latest Windows CI run completed successfully; the core test suite now includes streaming and cancellation coverage. Manual launch and live provider verification on a user's Windows PC remain pending.
 
 ## Desktop shell and experience
 - [x] .NET 8 WPF solution and Windows app entry point (Windows CI Release build passed)
