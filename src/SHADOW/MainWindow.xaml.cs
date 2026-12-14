@@ -187,6 +187,14 @@ public partial class MainWindow : Window
 
     private void ClearChatHistory_Click(object sender, RoutedEventArgs e)
     {
+        if (MessageBox.Show(
+                "Permanently clear the saved conversation history on this PC?",
+                "Clear chat history",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning,
+                MessageBoxResult.No) != MessageBoxResult.Yes)
+            return;
+
         if (_activeChatCancellation is not null)
         {
             ChatStatusText.Text = "Stop the active response before clearing conversation history.";
