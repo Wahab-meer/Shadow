@@ -20,6 +20,7 @@ This repository currently contains the initial README baseline only. The applica
 - [Feature register](docs/FEATURE-REGISTER.md) — requested capabilities and honest status tracking.
 - [Architecture direction](docs/ARCHITECTURE.md) — intended modular architecture; subject to source audit.
 - [Roadmap](docs/ROADMAP.md) — staged delivery and verification gates.
+- [Source recovery audit](docs/SOURCE-RECOVERY.md) — provenance and safe migration gate.
 - [Contributing](CONTRIBUTING.md) — branch, commit, and review rules.
 
 ## Development principles
