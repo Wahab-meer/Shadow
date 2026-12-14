@@ -11,7 +11,7 @@ public sealed class OpenAiCompatibleChatClientTests
     [Fact]
     public async Task StreamsChatChunksAndParsesAssistantResponse()
     {
-        var handler = new StubHandler(async (request, _) =>
+        var handler = new StubHandler(async (request, cancellationToken) =>
         {
             Assert.Equal(HttpMethod.Post, request.Method);
             Assert.Equal("Bearer test-key", request.Headers.Authorization?.ToString());
@@ -19,7 +19,7 @@ public sealed class OpenAiCompatibleChatClientTests
 
             using var payload = await JsonDocument.ParseAsync(await request.Content!.ReadAsStreamAsync());
             Assert.True(payload.RootElement.GetProperty("stream").GetBoolean());
-            Assert.False(payload.RootElement.TryGetProperty("temperature", out var ignoredTemperature));
+            Assert.False(payload.RootElement.TryGetProperty("temperature", out _));
 
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
