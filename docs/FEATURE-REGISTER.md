@@ -2,7 +2,7 @@
 
 **Status legend:** Planned = requested but not implemented; In progress = active work with evidence; Implemented = code exists; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Current baseline:** A .NET 8 WPF desktop shell exists on branch `work/core-desktop-foundation`. Its Windows CI build is pending. The shell is not yet a working AI or voice assistant. All other capabilities below remain Planned unless explicitly marked otherwise.
+**Current baseline:** A .NET 8 WPF desktop shell exists on branch `work/core-desktop-foundation`. GitHub Actions completed a Windows Release build successfully on 2026-12-16 (commit `eda39e3e74b7f6ed84d26417d55f6c27d54588ca`). No automated test project or manual Windows launch smoke-test evidence exists yet. The shell is not yet a working AI or voice assistant.
 
 ## Core assistant
 - [ ] AI chat, streaming responses, cancellation, conversation history
@@ -46,7 +46,9 @@
 - [ ] Permission model for remote actions and device pairing
 
 ## Desktop experience and compatibility
-- [x] Initial WPF desktop shell and workspace navigation (Implemented; Windows build pending)
+- [x] Initial WPF desktop shell and workspace navigation (Implemented)
+- [ ] Manual Windows launch, resize/minimize/close smoke test
+- [ ] Automated application tests
 - [ ] Fully responsive layout, animation, and accessibility verification
 - [ ] Settings, diagnostics, and actionable error reporting
 - [ ] Hardware capability detection without unnecessary GPU dependency
