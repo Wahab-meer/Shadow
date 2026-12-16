@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>SHADOW</AssemblyName>
+    <RootNamespace>SHADOW</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>SHADOW AI Assistant</Product>
+    <Description>Voice-first Windows desktop assistant foundation.</Description>
+  </PropertyGroup>
+</Project>
