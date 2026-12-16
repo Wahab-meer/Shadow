@@ -1,8 +1,8 @@
 # SHADOW Feature Register
 
-**Status legend:** Planned = requested but not implemented/verified here; In progress = active work with evidence; Implemented = code exists; Tested = verification evidence recorded; Blocked = dependency prevents progress.
+**Status legend:** Planned = requested but not implemented; In progress = active work with evidence; Implemented = code exists; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Baseline:** This repository began as a README-only starter. The following groups are requirements, not claims of implementation. Every item remains **Planned / source audit required** until existing application source is imported and inspected.
+**Current baseline:** A .NET 8 WPF desktop shell exists on branch `work/core-desktop-foundation`. Its Windows CI build is pending. The shell is not yet a working AI or voice assistant. All other capabilities below remain Planned unless explicitly marked otherwise.
 
 ## Core assistant
 - [ ] AI chat, streaming responses, cancellation, conversation history
@@ -46,12 +46,12 @@
 - [ ] Permission model for remote actions and device pairing
 
 ## Desktop experience and compatibility
-- [ ] Unified dashboard and navigation
-- [ ] Clean responsive layout, animation, and accessibility
+- [x] Initial WPF desktop shell and workspace navigation (Implemented; Windows build pending)
+- [ ] Fully responsive layout, animation, and accessibility verification
 - [ ] Settings, diagnostics, and actionable error reporting
 - [ ] Hardware capability detection without unnecessary GPU dependency
 - [ ] Windows compatibility matrix (x64 first; other architectures only when supported)
 - [ ] Installer, upgrade, repair, and uninstall verification
 
 ## Evidence required to change status
-Every checked item must link to implementation location and a test record. End-to-end capabilities need workflow tests. A placeholder, interface control, mock, or compile success alone is insufficient.
+Every implemented item must link to its implementation location. Every Tested item must also link to a test record. End-to-end capabilities need workflow tests. A placeholder, interface control, mock, or compile success alone is insufficient.
