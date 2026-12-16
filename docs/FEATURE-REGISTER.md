@@ -2,10 +2,11 @@
 
 **Status legend:** Planned = requested but not implemented; In progress = active work with evidence; Implemented = code exists; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Current baseline:** A .NET 8 WPF desktop shell exists on branch `work/core-desktop-foundation`. GitHub Actions completed a Windows Release build successfully on 2026-12-16 (commit `eda39e3e74b7f6ed84d26417d55f6c27d54588ca`). No automated test project or manual Windows launch smoke-test evidence exists yet. The shell is not yet a working AI or voice assistant.
+**Current baseline:** A .NET 8 WPF desktop shell exists on branch `work/core-desktop-foundation`. A focused conversation message domain model and MSTest project are now being added on `work/voice-core-tests`; CI verification is running. The shell is not yet a working AI or voice assistant. No manual Windows launch smoke-test evidence exists yet.
 
 ## Core assistant
 - [ ] AI chat, streaming responses, cancellation, conversation history
+- [x] Conversation message domain model with role/content validation (implemented; automated tests pending CI result)
 - [ ] Universal Agent / main orchestrator
 - [ ] Specialist agents and skill routing
 - [ ] Online model configuration and provider abstraction
@@ -48,7 +49,7 @@
 ## Desktop experience and compatibility
 - [x] Initial WPF desktop shell and workspace navigation (Implemented)
 - [ ] Manual Windows launch, resize/minimize/close smoke test
-- [ ] Automated application tests
+- [ ] Automated application tests (initial conversation-model unit tests added; broader UI/service coverage still required)
 - [ ] Fully responsive layout, animation, and accessibility verification
 - [ ] Settings, diagnostics, and actionable error reporting
 - [ ] Hardware capability detection without unnecessary GPU dependency
