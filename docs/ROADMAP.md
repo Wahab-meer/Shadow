@@ -1,41 +1,44 @@
 # SHADOW Delivery Roadmap
 
-A stage advances only with recorded evidence.
+A stage advances only with recorded evidence. This is a clean implementation under the current repository; historical snapshots are not imported as application source.
 
 ## Stage 0 — Repository foundation
 - [x] Confirm public visibility and proprietary licensing decision
 - [x] Establish repository policy, security guidance, and feature register
-- [ ] Verify GitHub repository settings and protections
-- [ ] Confirm branch/PR workflow
+- [x] Confirm canonical repository and default branch
+- [x] Establish branch-based development workflow
 
-## Stage 1 — Source recovery and audit
-- [ ] Locate authoritative existing SHADOW source and exact commit (blocked: previous repo currently returns 404; see SOURCE-RECOVERY.md)
-- [ ] Create and verify a recoverable backup before migration
-- [ ] Inventory projects, dependencies, features, settings, tests, and installer
-- [ ] Record baseline build/test results and known defects
-- [ ] Import source without overwriting or silently dropping existing work
+## Stage 1 — Desktop application foundation
+- [x] Create .NET 8 WPF solution and first desktop window
+- [x] Establish resizable layout and dark purple/blue design tokens
+- [x] Add working workspace navigation for Home, Conversation, Character, Memory, Skills, and Settings
+- [x] Clearly label unimplemented modules; avoid fake feature controls
+- [ ] Verify Windows CI build and launch smoke test
 
-## Stage 2 — Build and quality pipeline
-- [ ] Add CI that builds the actual solution and runs its real tests
-- [ ] Add static analysis and dependency/security checks where practical
-- [ ] Produce versioned build artifacts and retain logs
-- [ ] Verify clean install, launch, upgrade, repair, and uninstall on Windows
+## Stage 2 — Voice and conversation core
+- [ ] Provider abstraction and secure configuration
+- [ ] Real chat pipeline with streaming, cancellation, and conversation persistence
+- [ ] Microphone discovery and Urdu/English speech input
+- [ ] Natural speech output and interruption handling
+- [ ] Wake word / push-to-talk after reliable basic voice operation
 
-## Stage 3 — Core reliability
-- [ ] Stabilize startup, settings, logging, error recovery, and diagnostics
-- [ ] Validate chat/model configuration and online/offline behavior
-- [ ] Validate voice device discovery and graceful fallback
-- [ ] Validate persistence, encryption, backup, and recovery
+## Stage 3 — Memory and character
+- [ ] User-controlled memory with inspect/edit/forget controls
+- [ ] Character name, personality, voice and response preferences
+- [ ] Encrypted local persistence, backup, export and restore
 
 ## Stage 4 — Agent and action capabilities
-- [ ] Implement orchestrator and specialist-agent contracts
-- [ ] Add approval-gated computer, browser, and file actions
-- [ ] Add integrations incrementally with permission and failure tests
+- [ ] Main orchestrator and specialist skill contracts
+- [ ] Approval-gated app launch, files, browser and desktop actions
+- [ ] Visible action plan, progress, cancellation and audit trail
+- [ ] Coding/build/test workflows and selected creative integrations
 
-## Stage 5 — UX and compatibility
-- [ ] Refine dashboard, settings, layout, and accessibility
-- [ ] Test on low-resource hardware and representative ordinary PCs
-- [ ] Publish only verified installers with release notes and checksums
+## Stage 5 — UX, compatibility and release
+- [ ] Refine cinematic assistant presentation and accessibility
+- [ ] Low-memory CPU-first performance work
+- [ ] Test on Windows 10/11 and representative low-resource hardware
+- [ ] Installer, upgrade, repair and uninstall verification
+- [ ] Publish versioned installer with checksums and release notes
 
 ## Release gate
 A release is not ready until source builds, automated tests pass, critical workflows are manually verified, the installer is tested on a clean Windows environment, and known limitations are disclosed.
