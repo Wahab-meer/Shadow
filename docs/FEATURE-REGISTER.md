@@ -9,7 +9,8 @@
 - [x] Conversation message domain model with role/content validation (implemented; automated tests pending CI result)
 - [ ] Universal Agent / main orchestrator
 - [ ] Specialist agents and skill routing
-- [ ] Online model configuration and provider abstraction
+- [x] Provider-neutral streaming chat contract and OpenAI-compatible SSE client (implemented; integration tests pending)
+- [ ] Secure online/local model configuration UI and secret storage
 - [ ] Offline/local model integration and resource-aware fallback
 - [ ] Character/personality configuration and persistence
 
