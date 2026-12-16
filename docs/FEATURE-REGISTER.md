@@ -2,14 +2,16 @@
 
 **Status legend:** Planned = requested but not implemented; In progress = active work with evidence; Implemented = code exists; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Current baseline:** A .NET 8 WPF desktop shell exists on branch `work/core-desktop-foundation`. A focused conversation message domain model and MSTest project are now being added on `work/voice-core-tests`; CI verification is running. The shell is not yet a working AI or voice assistant. No manual Windows launch smoke-test evidence exists yet.
+**Current baseline:** The .NET 8 WPF shell and conversation core are on the feature branch `work/voice-core-tests`. The shell is not yet a working AI or voice assistant. No manual Windows launch smoke-test evidence exists yet.
 
 ## Core assistant
-- [ ] AI chat, streaming responses, cancellation, conversation history
-- [x] Conversation message domain model with role/content validation (implemented; automated tests pending CI result)
+- [ ] End-user AI chat UI, cancellation, and persisted conversation history
+- [x] Conversation message domain model with role/content validation (automated CI passed; see `tests/SHADOW.Tests/Core/ConversationSessionTests.cs`)
+- [x] Serialized in-memory conversation turn orchestration and streamed assistant response retention (automated CI passed; see `src/SHADOW/Core/ConversationSession.cs` and its tests)
 - [ ] Universal Agent / main orchestrator
 - [ ] Specialist agents and skill routing
-- [x] Provider-neutral streaming chat contract and OpenAI-compatible SSE client (implemented; integration tests pending)
+- [x] Provider-neutral streaming chat contract and OpenAI-compatible SSE client (implementation exists; see `src/SHADOW/Core/IChatProvider.cs` and `src/SHADOW/Core/OpenAiCompatibleChatProvider.cs`)
+- [ ] Provider request/SSE/error integration tests (added; awaiting CI verification; see `tests/SHADOW.Tests/Core/OpenAiCompatibleChatProviderTests.cs`)
 - [ ] Secure online/local model configuration UI and secret storage
 - [ ] Offline/local model integration and resource-aware fallback
 - [ ] Character/personality configuration and persistence
@@ -50,7 +52,7 @@
 ## Desktop experience and compatibility
 - [x] Initial WPF desktop shell and workspace navigation (Implemented)
 - [ ] Manual Windows launch, resize/minimize/close smoke test
-- [ ] Automated application tests (initial conversation-model unit tests added; broader UI/service coverage still required)
+- [ ] Automated application tests (conversation-core tests pass; UI/service coverage remains)
 - [ ] Fully responsive layout, animation, and accessibility verification
 - [ ] Settings, diagnostics, and actionable error reporting
 - [ ] Hardware capability detection without unnecessary GPU dependency
