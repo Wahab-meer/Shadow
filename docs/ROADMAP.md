@@ -11,9 +11,11 @@ A stage advances only with recorded evidence. This is a clean implementation und
 ## Stage 1 — Desktop application foundation
 - [x] Create .NET 8 WPF solution and first desktop window
 - [x] Establish resizable layout and dark purple/blue design tokens
-- [x] Add working workspace navigation for Home, Conversation, Character, Memory, Skills, and Settings
+- [x] Add workspace navigation for Home, Conversation, Character, Memory, Skills, and Settings
 - [x] Clearly label unimplemented modules; avoid fake feature controls
-- [ ] Verify Windows CI build and launch smoke test
+- [x] Pass Windows GitHub Actions Release build (2026-12-16; commit eda39e3e74b7f6ed84d26417d55f6c27d54588ca)
+- [ ] Add automated application tests
+- [ ] Verify launch, resize, minimize, maximize, and close on a real Windows PC
 
 ## Stage 2 — Voice and conversation core
 - [ ] Provider abstraction and secure configuration
