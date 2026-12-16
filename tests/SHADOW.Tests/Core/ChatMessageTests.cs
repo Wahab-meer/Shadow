@@ -31,8 +31,6 @@ public sealed class ChatMessageTests
     }
 
     [DataTestMethod]
-    [DataRow("")]
-    [DataRow("   ")]
     [DataRow("developer")]
     [DataRow("function")]
     public void Create_RejectsUnsupportedRoles(string role)
@@ -49,6 +47,7 @@ public sealed class ChatMessageTests
     [TestMethod]
     public void Create_RejectsMissingRole()
     {
+        Assert.ThrowsException<ArgumentException>(() => ChatMessage.Create("", "test"));
         Assert.ThrowsException<ArgumentException>(() => ChatMessage.Create(" ", "test"));
     }
 }
