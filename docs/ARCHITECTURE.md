@@ -7,6 +7,7 @@ This document describes the clean rebuild architecture. The current implementati
 - **Core contracts (implemented):** chat message/request/response models, IChatClient, IAgent, AgentRegistry and AgentOrchestrator.
 - **Conversation agent (implemented first agent):** the chat UI sends requests through the orchestrator to a registered Conversation Agent, which calls the configured chat provider and streams tokens to the UI.
 - **Provider adapter (implemented foundation):** OpenAI-compatible chat-completions HTTP client using server-sent events, URL validation, cancellation tokens and response parsing.
+- **Voice provider adapter (in progress):** provider-neutral voice contracts plus OpenAI-compatible multipart audio transcription and WAV speech synthesis HTTP calls. Microphone capture, playback, device recovery, UI integration, provider compatibility and live Urdu quality verification are not implemented yet.
 - **Provider settings (implemented):** API base URL, model and API key; key is encrypted using Windows DPAPI CurrentUser before local persistence.
 - **Conversation persistence (implemented first slice):** completed user/assistant exchanges are stored in a DPAPI-encrypted local file, capped at 200 messages, restored on startup and cleared only after confirmation. This is chat history, not semantic long-term memory.
 - **Universal orchestrator expansion (planned):** intent classification, specialist skill selection, agent handoffs, progress tracking and policy checks.
