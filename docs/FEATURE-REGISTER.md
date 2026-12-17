@@ -23,7 +23,7 @@
 - [ ] Character/personality configuration and persistence
 
 ## Voice and language
-- [~] Provider-neutral voice contracts and OpenAI-compatible transcription/speech HTTP adapter (implementation added; CI and live-provider verification pending)
+- [~] Provider-neutral voice contracts, OpenAI-compatible transcription/speech HTTP adapter, and speech→chat→speech orchestration service (implementation and tests added; latest CI verification pending)
 - [ ] Microphone capture, recording lifecycle and device selection
 - [ ] Playback pipeline, interruption and audio-device recovery
 - [ ] Speech input and speech output
