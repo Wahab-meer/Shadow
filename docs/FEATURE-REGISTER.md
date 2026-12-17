@@ -1,14 +1,18 @@
 # SHADOW Feature Register
 
-**Status legend:** Planned = requested but not implemented/verified here; In progress = active work with evidence; Implemented = code exists; Tested = verification evidence recorded; Blocked = dependency prevents progress.
+**Status legend:** Planned = requested but not implemented; In progress = active work with evidence; Implemented = code exists; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Baseline:** This repository began as a README-only starter. The following groups are requirements, not claims of implementation. Every item remains **Planned / source audit required** until existing application source is imported and inspected.
+**Current baseline:** The .NET 8 WPF shell and conversation core are on the feature branch `work/voice-core-tests`. The shell is not yet a working AI or voice assistant. No manual Windows launch smoke-test evidence exists yet.
 
 ## Core assistant
-- [ ] AI chat, streaming responses, cancellation, conversation history
+- [ ] End-user AI chat UI, cancellation, and persisted conversation history
+- [x] Conversation message domain model with role/content validation (automated CI passed; see `tests/SHADOW.Tests/Core/ConversationSessionTests.cs`)
+- [x] Serialized in-memory conversation turn orchestration and streamed assistant response retention (automated CI passed; see `src/SHADOW/Core/ConversationSession.cs` and its tests)
 - [ ] Universal Agent / main orchestrator
 - [ ] Specialist agents and skill routing
-- [ ] Online model configuration and provider abstraction
+- [x] Provider-neutral streaming chat contract and OpenAI-compatible SSE client (implementation exists; see `src/SHADOW/Core/IChatProvider.cs` and `src/SHADOW/Core/OpenAiCompatibleChatProvider.cs`)
+- [ ] Provider request/SSE/error integration tests (added; awaiting CI verification; see `tests/SHADOW.Tests/Core/OpenAiCompatibleChatProviderTests.cs`)
+- [ ] Secure online/local model configuration UI and secret storage
 - [ ] Offline/local model integration and resource-aware fallback
 - [ ] Character/personality configuration and persistence
 
@@ -46,12 +50,14 @@
 - [ ] Permission model for remote actions and device pairing
 
 ## Desktop experience and compatibility
-- [ ] Unified dashboard and navigation
-- [ ] Clean responsive layout, animation, and accessibility
+- [x] Initial WPF desktop shell and workspace navigation (Implemented)
+- [ ] Manual Windows launch, resize/minimize/close smoke test
+- [ ] Automated application tests (conversation-core tests pass; UI/service coverage remains)
+- [ ] Fully responsive layout, animation, and accessibility verification
 - [ ] Settings, diagnostics, and actionable error reporting
 - [ ] Hardware capability detection without unnecessary GPU dependency
 - [ ] Windows compatibility matrix (x64 first; other architectures only when supported)
 - [ ] Installer, upgrade, repair, and uninstall verification
 
 ## Evidence required to change status
-Every checked item must link to implementation location and a test record. End-to-end capabilities need workflow tests. A placeholder, interface control, mock, or compile success alone is insufficient.
+Every implemented item must link to its implementation location. Every Tested item must also link to a test record. End-to-end capabilities need workflow tests. A placeholder, interface control, mock, or compile success alone is insufficient.

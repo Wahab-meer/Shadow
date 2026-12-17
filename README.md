@@ -1,36 +1,31 @@
 # SHADOW
 
-SHADOW is a Windows desktop AI assistant project. The repository is currently being prepared for a verified source-code import and staged implementation.
+SHADOW is a voice-first Windows desktop AI assistant, built from a clean application foundation.
+
+## Current implementation status
+
+The repository now contains the first WPF desktop application shell targeting .NET 8 on Windows. It includes a resizable desktop window, a dark purple/blue visual foundation, working workspace navigation, and explicit status labels for capabilities that are not connected yet.
+
+**Not implemented yet:** AI chat, speech recognition, speech synthesis, wake word, persistent memory, browser automation, computer control, offline models, and installer packaging. The UI does not pretend these capabilities are operational.
+
+## Build
+
+Requirements: Windows 10/11 x64 and .NET 8 SDK.
+
+~~~powershell
+dotnet build SHADOW.sln --configuration Release
+dotnet run --project src/SHADOW/SHADOW.csproj
+~~~
+
+## Direction
+
+The interaction model takes inspiration from Stonic AI's voice-led character experience: a visible assistant identity, a clear conversation surface, and accessible memory/character/skills/settings areas. SHADOW is an independent implementation; it does not copy Stonic's proprietary code or assets. SHADOW's goal extends beyond a companion experience into approval-gated computer and development workflows.
+
+See [docs/FEATURE-REGISTER.md](docs/FEATURE-REGISTER.md) for the capability checklist and [docs/ROADMAP.md](docs/ROADMAP.md) for staged delivery.
 
 ## Repository policy
 
-- **Visibility:** Public
-- **License:** Proprietary. The proprietary notice does not make a public repository private; GitHub's Terms still allow users to view and fork public repositories. See [GitHub's licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
-- **Default branch:** `main` is reserved for reviewed, stable changes.
-- **Development:** Work is carried out on focused branches and merged only after review and verification.
-
-See [LICENSE](LICENSE), [SECURITY.md](SECURITY.md), and the project records in [docs/](docs/).
-
-## Current state
-
-This repository currently contains the initial README baseline only. The application source, solution files, build pipeline, and installer have **not yet been imported or verified here**. No feature should be considered implemented merely because it appears in the roadmap.
-
-## Project records
-
-- [Feature register](docs/FEATURE-REGISTER.md) — requested capabilities and honest status tracking.
-- [Architecture direction](docs/ARCHITECTURE.md) — intended modular architecture; subject to source audit.
-- [Roadmap](docs/ROADMAP.md) — staged delivery and verification gates.
-- [Source recovery audit](docs/SOURCE-RECOVERY.md) — provenance and safe migration gate.
-- [Contributing](CONTRIBUTING.md) — branch, commit, and review rules.
-
-## Development principles
-
-1. Audit and preserve existing project source before migration.
-2. Keep a recoverable Git history; never replace the project with an unrelated rewrite.
-3. Track each capability as planned, in progress, implemented, tested, or blocked.
-4. Do not call a build, test, installer, or hardware check successful unless its result is recorded.
-5. Keep credentials, tokens, and personal information out of Git.
-
-## Intended platform
-
-Windows desktop, with x64 as the initial packaging target and compatibility work for ordinary Windows PCs. Minimum hardware support must be established by real tests rather than promises. Until the application source is imported, CI can validate repository records but cannot perform an application build.
+- Public repository
+- Proprietary project license
+- main reserved for reviewed, stable changes
+- Focused work branches for implementation

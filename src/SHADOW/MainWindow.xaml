@@ -1,0 +1,106 @@
+<Window x:Class="SHADOW.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SHADOW" Height="760" Width="1240" MinHeight="620" MinWidth="920"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource BackgroundBrush}"
+        Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="226"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#0E1120" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="18,22">
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" Margin="4,2,0,30">
+                        <Border Width="34" Height="34" CornerRadius="11" Background="{StaticResource AccentSoftBrush}">
+                            <TextBlock Text="S" Foreground="{StaticResource AccentBrush}" FontSize="21" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="SHADOW" FontSize="16" FontWeight="Bold"/>
+                            <TextBlock Text="PERSONAL AI" FontSize="9" Foreground="{StaticResource MutedBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="WORKSPACE" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="8,0,0,10"/>
+                    <Button Content="◈    Home" HorizontalContentAlignment="Left" Background="{StaticResource AccentSoftBrush}" BorderBrush="#514A8B" Margin="0,0,0,7" Click="Home_Click"/>
+                    <Button Content="◉    Conversation" HorizontalContentAlignment="Left" Margin="0,0,0,7" Click="Conversation_Click"/>
+                    <Button Content="✧    Character" HorizontalContentAlignment="Left" Margin="0,0,0,7" Click="Character_Click"/>
+                    <Button Content="◇    Memory" HorizontalContentAlignment="Left" Margin="0,0,0,7" Click="Memory_Click"/>
+                    <Button Content="⌘    Skills" HorizontalContentAlignment="Left" Margin="0,0,0,7" Click="Skills_Click"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="SYSTEM STATUS" FontSize="9" Foreground="{StaticResource MutedBrush}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+                                <Ellipse Width="7" Height="7" Fill="#E8B45D" VerticalAlignment="Center"/>
+                                <TextBlock Text=" Core setup in progress" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Button Content="⚙    Settings" HorizontalContentAlignment="Left" Click="Settings_Click"/>
+                    <TextBlock Text="Build 0.1.0 · Foundation" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="8,14,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Grid Grid.Column="1" Margin="34,28,34,30">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Grid Grid.Row="0" Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock x:Name="PageEyebrow" Text="YOUR PERSONAL AI" FontSize="10" Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock x:Name="PageTitle" Text="Welcome back." FontSize="29" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                    <TextBlock x:Name="PageSubtitle" Text="Your voice-first assistant is taking shape." FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0"/>
+                </StackPanel>
+                <Border HorizontalAlignment="Right" VerticalAlignment="Top" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="18" Padding="12,8">
+                    <StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Fill="#E8B45D" VerticalAlignment="Center"/><TextBlock Text="Setup mode" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0"/></StackPanel>
+                </Border>
+            </Grid>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="18" Padding="24" Margin="0,0,0,18">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="250"/></Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+                                <TextBlock Text="THE SHADOW CORE" FontSize="10" Foreground="{StaticResource AccentBrush}"/>
+                                <TextBlock Text="One assistant. Your voice. Your computer." FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,12,0,8"/>
+                                <TextBlock Text="The desktop foundation is in place. Voice recognition, AI responses and computer actions will be connected as real, testable modules — not simulated buttons." FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" LineHeight="21" MaxWidth="560"/>
+                                <Border Background="{StaticResource AccentSoftBrush}" CornerRadius="8" Padding="10,7" HorizontalAlignment="Left" Margin="0,18,0,0"><TextBlock Text="VOICE-FIRST FOUNDATION" FontSize="10" Foreground="#C8C1FF"/></Border>
+                            </StackPanel>
+                            <Grid Grid.Column="1" Width="210" Height="210" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Ellipse Width="190" Height="190" Stroke="#393466" StrokeThickness="1" Opacity="0.8"/>
+                                <Ellipse Width="158" Height="158" Stroke="#5B529A" StrokeThickness="1" Opacity="0.8"/>
+                                <Ellipse Width="126" Height="126" Fill="#201D42" Stroke="{StaticResource AccentBrush}" StrokeThickness="1.5"/>
+                                <Ellipse Width="88" Height="88" Fill="#302B61" Opacity="0.95"/>
+                                <TextBlock Text="S" FontSize="48" FontWeight="Light" Foreground="#D8D2FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="0,0,9,0">
+                            <StackPanel>
+                                <TextBlock Text="VOICE ENGINE" FontSize="10" Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock Text="Not connected yet" FontSize="17" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                                <TextBlock Text="Microphone detection, Urdu speech recognition and natural voice output are scheduled for the next implementation stage." FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" LineHeight="19"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="9,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="AI RUNTIME" FontSize="10" Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock Text="Provider not configured" FontSize="17" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                                <TextBlock Text="Online model connection and optional local/offline runtime will be added behind a provider interface." FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" LineHeight="19"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border Background="#111629" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="16" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="BUILD STATUS" FontSize="10" Foreground="{StaticResource AccentBrush}"/>
+                            <TextBlock Text="The foundation is being built in verified stages." FontSize="15" FontWeight="SemiBold" Margin="0,8,0,5"/>
+                            <TextBlock Text="This first shell is intentionally honest: no microphone, AI, memory or computer-control feature is marked complete until its real implementation and tests are present." FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" LineHeight="19"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
