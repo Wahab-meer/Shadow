@@ -36,6 +36,7 @@ public sealed class OpenAiCompatibleVoiceClientTests
             audio, "sample.wav", "audio/wav", Options());
 
         Assert.Equal("السلام علیکم", text);
+        Assert.True(audio.CanRead, "The caller-owned recording stream must remain open.");
     }
 
     [Fact]
