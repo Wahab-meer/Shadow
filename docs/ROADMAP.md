@@ -26,6 +26,8 @@ A stage advances only with recorded evidence. This is a clean rebuild because th
 - [ ] Add explicit online/offline provider selection and local model integration
 
 ## Stage 3 — Voice and language
+- [~] Add provider-neutral voice contracts and OpenAI-compatible audio transcription/speech adapter (CI and live-provider verification pending)
+- [ ] Add microphone capture, recording lifecycle, audio playback and device recovery
 - [ ] Urdu-script, Roman Urdu, English and mixed-language input handling
 - [ ] Speech recognition and natural Urdu/English speech output
 - [ ] Microphone discovery, device switching and graceful no-microphone mode
