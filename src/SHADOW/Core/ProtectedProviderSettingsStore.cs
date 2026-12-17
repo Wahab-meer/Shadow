@@ -1,3 +1,4 @@
+using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -78,7 +79,7 @@ public sealed class ProtectedProviderSettingsStore
 
             var options = new ChatProviderOptions
             {
-                BaseUri = new Uri(stored.BaseUri, UriKind.Absolute),
+                BaseUri = new System.Uri(stored.BaseUri, System.UriKind.Absolute),
                 Model = stored.Model,
                 ApiKey = stored.ApiKey
             };
