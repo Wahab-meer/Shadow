@@ -23,9 +23,12 @@
 - [ ] Character/personality configuration and persistence
 
 ## Voice and language
+- [~] Provider-neutral voice contracts and OpenAI-compatible transcription/speech HTTP adapter (implementation added; CI and live-provider verification pending)
+- [ ] Microphone capture, recording lifecycle and device selection
+- [ ] Playback pipeline, interruption and audio-device recovery
 - [ ] Speech input and speech output
 - [ ] Pakistani Urdu script, Roman Urdu, English, and mixed-language commands
-- [ ] Natural Urdu speech recognition and text-to-speech
+- [ ] Pakistani Urdu recognition quality and natural Urdu text-to-speech verification
 - [ ] Wake word and hands-free conversation
 - [ ] Microphone discovery, device switching, disconnect recovery, and graceful no-microphone mode
 
