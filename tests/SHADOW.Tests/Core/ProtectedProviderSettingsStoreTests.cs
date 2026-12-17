@@ -27,7 +27,8 @@ public sealed class ProtectedProviderSettingsStoreTests
 
             Assert.IsTrue(store.Exists);
             var encryptedFile = File.ReadAllBytes(path);
-            StringAssert.DoesNotContain(Encoding.UTF8.GetString(encryptedFile), secret);
+            Assert.IsFalse(Encoding.UTF8.GetString(encryptedFile).Contains(secret, StringComparison.Ordinal),
+                "The encrypted settings file must not contain the API key in plaintext.");
 
             var loaded = store.Load();
             Assert.IsNotNull(loaded);
