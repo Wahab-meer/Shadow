@@ -17,11 +17,17 @@ public sealed class OpenAiCompatibleVoiceClientTests
             Assert.Equal("Bearer voice-key", request.Headers.Authorization?.ToString());
             Assert.Equal("https://api.example.com/v1/audio/transcriptions", request.RequestUri?.ToString());
 
-            var body = await request.Content!.ReadAsStringAsync();
-            Assert.Contains("name=\"model\"", body);
-            Assert.Contains("transcription-model", body);
-            Assert.Contains("name=\"file\"; filename=\"sample.wav\"", body);
-            Assert.Contains("audio/wav", body);
+            var multipart = Assert.IsType<MultipartFormDataContent>(request.Content);
+            var parts = multipart.ToArray();
+            var modelPart = Assert.Single(parts.Where(part =>
+                part.Headers.ContentDisposition?.Name?.Trim('"') == "model"));
+            Assert.Equal("transcription-model", await modelPart.ReadAsStringAsync());
+
+            var filePart = Assert.Single(parts.Where(part =>
+                part.Headers.ContentDisposition?.Name?.Trim('"') == "file"));
+            Assert.Equal("sample.wav", filePart.Headers.ContentDisposition?.FileName?.Trim('"'));
+            Assert.Equal("audio/wav", filePart.Headers.ContentType?.MediaType);
+            Assert.Equal(new byte[] { 1, 2, 3, 4 }, await filePart.ReadAsByteArrayAsync());
 
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
