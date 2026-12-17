@@ -19,12 +19,12 @@ public sealed class OpenAiCompatibleVoiceClientTests
 
             var multipart = Assert.IsType<MultipartFormDataContent>(request.Content);
             var parts = multipart.ToArray();
-            var modelPart = Assert.Single(parts.Where(part =>
-                part.Headers.ContentDisposition?.Name?.Trim('"') == "model"));
+            var modelPart = Assert.Single(parts, part =>
+                part.Headers.ContentDisposition?.Name?.Trim('"') == "model");
             Assert.Equal("transcription-model", await modelPart.ReadAsStringAsync());
 
-            var filePart = Assert.Single(parts.Where(part =>
-                part.Headers.ContentDisposition?.Name?.Trim('"') == "file"));
+            var filePart = Assert.Single(parts, part =>
+                part.Headers.ContentDisposition?.Name?.Trim('"') == "file");
             Assert.Equal("sample.wav", filePart.Headers.ContentDisposition?.FileName?.Trim('"'));
             Assert.Equal("audio/wav", filePart.Headers.ContentType?.MediaType);
             Assert.Equal(new byte[] { 1, 2, 3, 4 }, await filePart.ReadAsByteArrayAsync());
