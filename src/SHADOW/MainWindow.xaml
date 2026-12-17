@@ -1,7 +1,7 @@
 <Window x:Class="SHADOW.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="SHADOW" Height="820" Width="1360" MinHeight="680" MinWidth="1080"
+ Title="SHADOW" Height="760" Width="1180" MinHeight="600" MinWidth="900"
  WindowStartupLocation="CenterScreen" Background="{StaticResource BgBrush}"
  Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI">
  <Grid>
