@@ -2,7 +2,7 @@
 
 **Status legend:** Planned = not implemented; In progress = code exists but end-to-end verification remains; Implemented = complete implementation with appropriate verification; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Current baseline:** Windows CI run #126 completed successfully. The Release build had 0 compiler warnings and all 17 automated tests passed (13 core chat/agent tests and 4 encrypted-storage tests). Manual launch and live provider verification on a user's Windows PC remain pending.
+**Latest verified baseline:** Windows CI run #210 completed successfully: Release build succeeded and all 23 automated tests passed (19 core/voice tests and 4 encrypted-storage tests). That run reported 2 xUnit analyzer warnings in the multipart test; a follow-up commit removes those warnings, and a fresh zero-warning CI run is pending. Manual launch and live provider verification on a user's Windows PC remain pending.
 
 ## Desktop shell and experience
 - [x] .NET 8 WPF solution and Windows app entry point (Windows CI Release build passed)
