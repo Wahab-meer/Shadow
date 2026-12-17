@@ -23,11 +23,16 @@ public sealed class OpenAiCompatibleVoiceClient(HttpClient httpClient) : IVoiceC
         if (string.IsNullOrWhiteSpace(fileName) ||
             fileName.Contains('\r') || fileName.Contains('\n'))
             throw new ArgumentException("A valid audio file name is required.", nameof(fileName));
-        if (!MediaTypeHeaderValue.TryParse(contentType, out var mediaType))
+        if (!MediaTypeHeaderValue.TryParse(contentType, out var mediaType) || mediaType is null)
             throw new ArgumentException("A valid audio content type is required.", nameof(contentType));
 
+        // Copy the caller-owned stream so disposing the HTTP request never disposes
+        // a stream that belongs to the caller (for example, a microphone recording buffer).
+        using var audioBuffer = new MemoryStream();
+        await audio.CopyToAsync(audioBuffer, cancellationToken);
+
         using var form = new MultipartFormDataContent();
-        using var audioContent = new StreamContent(audio);
+        using var audioContent = new ByteArrayContent(audioBuffer.ToArray());
         audioContent.Headers.ContentType = mediaType;
         form.Add(audioContent, "file", Path.GetFileName(fileName));
         form.Add(new StringContent(options.TranscriptionModel), "model");
