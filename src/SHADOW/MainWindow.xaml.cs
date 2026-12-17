@@ -121,7 +121,7 @@ public partial class MainWindow : Window
         // Persist the user's turn immediately so cancellation or provider failure
         // cannot silently discard a message that was already shown as sent.
         _conversation.Add(new ChatMessage("user", text));
-        var userMessageSaved = TrySaveConversationHistory();
+        _ = TrySaveConversationHistory();
 
         using var cancellation = new CancellationTokenSource();
         _activeChatCancellation = cancellation;
