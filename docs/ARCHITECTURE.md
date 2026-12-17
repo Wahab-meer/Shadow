@@ -27,7 +27,7 @@ This document describes the clean rebuild architecture. The current implementati
 9. Record action outcomes; never report success before the underlying operation confirms it.
 
 ## Verification
-Windows CI run #126 completed successfully: Release build succeeded with 0 compiler warnings and all 17 tests passed (13 core chat/agent tests and 4 DPAPI storage tests). The WPF UI, provider test against a real account and history restore/clear interactions still require manual runtime verification on Windows.
+Windows CI run #210 completed successfully: Release build and all 23 tests passed (19 core/voice tests and 4 DPAPI storage tests). That run emitted 2 xUnit analyzer warnings in a multipart test; the follow-up commit removes them and awaits fresh CI. The WPF UI, microphone and speaker, provider test against a real account and history restore/clear interactions still require manual runtime verification on Windows.
 
 ## Planned next
 Expand the orchestrator with intent-based skill routing and specialist agents, after manually verifying the current WPF flows on Windows.
