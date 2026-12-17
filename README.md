@@ -44,7 +44,7 @@ dotnet test SHADOW.sln --configuration Release
 dotnet run --project src/SHADOW/SHADOW.csproj
 ```
 
-The latest verified Windows CI run (#126) built with 0 compiler warnings and passed all 17 automated tests: 13 core chat/agent tests and 4 encrypted-storage tests. The WPF interface and live provider still need manual testing on a real Windows PC with a provider account.
+Windows CI run #210 built the solution and passed all 23 automated tests (19 core/voice and 4 encrypted-storage tests). That run emitted 2 xUnit analyzer warnings in the multipart test; a follow-up commit removes them, and a fresh zero-warning run is pending. The WPF interface, microphone/speaker devices and live provider still need manual testing on a real Windows PC with a provider account.
 
 ## Honest implementation status
 
