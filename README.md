@@ -7,7 +7,7 @@ SHADOW is a Windows desktop personal AI assistant being rebuilt as a unified, ag
 - .NET 8 WPF Windows desktop solution (SHADOW.sln)
 - Dark purple/blue command-center shell with Overview, AI Chat, Agents, Voice Studio, Memory, Computer Control, Files & Projects, and Settings navigation
 - Separate SHADOW.Core library with provider-neutral chat, agent and voice contracts
-- Initial OpenAI-compatible voice adapter for audio transcription and WAV speech synthesis (microphone capture and playback integration are not yet implemented)
+- Initial OpenAI-compatible voice adapter for audio transcription and WAV speech synthesis, plus a core speech→chat→speech orchestration service (microphone capture and playback integration are not yet implemented)
 - AI Chat streams responses through an agent registry and orchestrator to the Conversation Agent; specialist-agent routing is still in development
 - Provider settings for API base URL, model and key, with a short-request connection test
 - API key and local conversation history protected with Windows DPAPI for the current Windows user
