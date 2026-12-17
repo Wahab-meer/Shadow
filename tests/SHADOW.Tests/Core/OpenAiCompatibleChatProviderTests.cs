@@ -34,7 +34,7 @@ public sealed class OpenAiCompatibleChatProviderTests
                     "data: {\"choices\":[{\"delta\":{\"content\":\"ignored\"}}]}\n\n",
                     Encoding.UTF8,
                     "text/event-stream")
-            });
+            };
         });
         using var client = new HttpClient(handler);
         var provider = CreateProvider(client);
