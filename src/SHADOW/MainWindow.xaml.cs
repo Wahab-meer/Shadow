@@ -118,6 +118,11 @@ public partial class MainWindow : Window
         _chatLines.Add(new ChatLine("YOU", text));
         ChatMessagesList.ScrollIntoView(_chatLines[^1]);
 
+        // Persist the user's turn immediately so cancellation or provider failure
+        // cannot silently discard a message that was already shown as sent.
+        _conversation.Add(new ChatMessage("user", text));
+        var userMessageSaved = TrySaveConversationHistory();
+
         using var cancellation = new CancellationTokenSource();
         _activeChatCancellation = cancellation;
         SendChatButton.IsEnabled = false;
@@ -149,7 +154,6 @@ public partial class MainWindow : Window
             if (responseText.Length == 0)
                 throw new InvalidOperationException("The AI provider returned an empty message.");
 
-            _conversation.Add(new ChatMessage("user", text));
             _conversation.Add(new ChatMessage("assistant", responseText.ToString()));
             ChatStatusText.Text = TrySaveConversationHistory()
                 ? $"Response received from {_providerOptions.Model}. Encrypted history saved."
