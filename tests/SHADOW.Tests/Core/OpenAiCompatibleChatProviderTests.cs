@@ -12,11 +12,19 @@ public sealed class OpenAiCompatibleChatProviderTests
     [TestMethod]
     public async Task StreamReplyAsync_SendsAuthenticatedStreamingRequestAndYieldsDeltas()
     {
-        HttpRequestMessage? capturedRequest = null;
-        var handler = new StubHandler((request, _) =>
+        HttpMethod? capturedMethod = null;
+        Uri? capturedUri = null;
+        AuthenticationHeaderValue? capturedAuthorization = null;
+        string? capturedBody = null;
+        bool acceptsEventStream = false;
+        var handler = new StubHandler(async (request, _) =>
         {
-            capturedRequest = request;
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            capturedMethod = request.Method;
+            capturedUri = request.RequestUri;
+            capturedAuthorization = request.Headers.Authorization;
+            acceptsEventStream = request.Headers.Accept.Any(x => x.MediaType == "text/event-stream");
+            capturedBody = await request.Content!.ReadAsStringAsync();
+            return new HttpResponseMessage(HttpStatusCode.OK)
             {
                 Content = new StringContent(
                     "data: {\"choices\":[{\"delta\":{\"content\":\"Hello \"}}]}\n\n" +
@@ -36,14 +44,13 @@ public sealed class OpenAiCompatibleChatProviderTests
             deltas.Add(delta);
 
         CollectionAssert.AreEqual(new[] { "Hello ", "world" }, deltas);
-        Assert.IsNotNull(capturedRequest);
-        Assert.AreEqual(HttpMethod.Post, capturedRequest!.Method);
-        Assert.AreEqual("https://example.test/v1/chat/completions", capturedRequest.RequestUri!.ToString());
-        Assert.AreEqual("Bearer", capturedRequest.Headers.Authorization!.Scheme);
-        Assert.AreEqual("test-secret", capturedRequest.Headers.Authorization.Parameter);
-        Assert.IsTrue(capturedRequest.Headers.Accept.Any(x => x.MediaType == "text/event-stream"));
+        Assert.AreEqual(HttpMethod.Post, capturedMethod);
+        Assert.AreEqual("https://example.test/v1/chat/completions", capturedUri!.ToString());
+        Assert.AreEqual("Bearer", capturedAuthorization!.Scheme);
+        Assert.AreEqual("test-secret", capturedAuthorization.Parameter);
+        Assert.IsTrue(acceptsEventStream);
 
-        using var body = JsonDocument.Parse(await capturedRequest.Content!.ReadAsStringAsync());
+        using var body = JsonDocument.Parse(capturedBody!);
         Assert.AreEqual("test-model", body.RootElement.GetProperty("model").GetString());
         Assert.IsTrue(body.RootElement.GetProperty("stream").GetBoolean());
         Assert.AreEqual("Say hello", body.RootElement.GetProperty("messages")[0].GetProperty("content").GetString());
