@@ -1,27 +1,41 @@
 # SHADOW Feature Register
 
-**Status legend:** Planned = requested but not implemented/verified here; In progress = active work with evidence; Implemented = code exists; Tested = verification evidence recorded; Blocked = dependency prevents progress.
+**Status legend:** Planned = not implemented; In progress = code exists but end-to-end verification remains; Implemented = complete implementation with appropriate verification; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Baseline:** This repository began as a README-only starter. The following groups are requirements, not claims of implementation. Every item remains **Planned / source audit required** until existing application source is imported and inspected.
+**Latest verified baseline:** Windows CI run #210 completed successfully: Release build succeeded and all 23 automated tests passed (19 core/voice tests and 4 encrypted-storage tests). That run reported 2 xUnit analyzer warnings in the multipart test; a follow-up commit removes those warnings, and a fresh zero-warning CI run is pending. Manual launch and live provider verification on a user's Windows PC remain pending.
+
+## Desktop shell and experience
+- [x] .NET 8 WPF solution and Windows app entry point (Windows CI Release build passed)
+- [~] Unified dark command-center shell and section navigation (build passed; visual/runtime verification pending)
+- [ ] Responsive layout, motion, accessibility and polished settings
+- [~] Provider connection test using a short model request (code and CI build verified; live provider/UI test pending)
+- [ ] Broader diagnostics and actionable error reporting
 
 ## Core assistant
-- [ ] AI chat, streaming responses, cancellation, conversation history
-- [ ] Universal Agent / main orchestrator
-- [ ] Specialist agents and skill routing
-- [ ] Online model configuration and provider abstraction
+- [~] OpenAI-compatible provider abstraction and chat-completions client (core tests pass; live provider verification pending)
+- [~] AI Chat page with in-session conversation context (build passed; manual UI and live API verification pending)
+- [~] Streaming responses and cancellation (client and UI implemented; 9 transport/provider tests pass; manual UI/provider verification pending)
+- [~] Agent registry and orchestrator contracts; chat is routed through the registered Conversation Agent (4 routing tests pass; intent-based specialist selection remains pending)
+- [ ] Universal Agent intent understanding and skill routing across specialist agents
+- [ ] Specialist agents for coding, research, files, browser, voice and creative work
+- [x] Provider URL/model/API key settings; API key encrypted with Windows DPAPI for current user
 - [ ] Offline/local model integration and resource-aware fallback
 - [ ] Character/personality configuration and persistence
 
 ## Voice and language
+- [~] Provider-neutral voice contracts, OpenAI-compatible transcription/speech HTTP adapter, and speech→chat→speech orchestration service (implementation and tests added; latest CI verification pending)
+- [ ] Microphone capture, recording lifecycle and device selection
+- [ ] Playback pipeline, interruption and audio-device recovery
 - [ ] Speech input and speech output
 - [ ] Pakistani Urdu script, Roman Urdu, English, and mixed-language commands
-- [ ] Natural Urdu speech recognition and text-to-speech
+- [ ] Pakistani Urdu recognition quality and natural Urdu text-to-speech verification
 - [ ] Wake word and hands-free conversation
 - [ ] Microphone discovery, device switching, disconnect recovery, and graceful no-microphone mode
 
 ## Memory and data
-- [ ] Persistent user-controlled memory
-- [ ] Encrypted local database and sensitive-data handling
+- [~] Encrypted local conversation history (DPAPI, up to 200 messages, restore on startup and confirmed clear action; 4 storage tests pass; manual UI verification pending)
+- [ ] Persistent user-controlled semantic memory
+- [ ] Encrypted local database beyond the current DPAPI-protected files
 - [ ] Backup, export, restore, and recovery flow
 - [ ] Clear data boundaries and privacy controls
 
@@ -45,12 +59,11 @@
 - [ ] Secure connection to additional PCs
 - [ ] Permission model for remote actions and device pairing
 
-## Desktop experience and compatibility
-- [ ] Unified dashboard and navigation
-- [ ] Clean responsive layout, animation, and accessibility
-- [ ] Settings, diagnostics, and actionable error reporting
+## Compatibility and delivery
 - [ ] Hardware capability detection without unnecessary GPU dependency
 - [ ] Windows compatibility matrix (x64 first; other architectures only when supported)
+- [x] Windows CI Release build and 17 automated tests (run #126 passed with 0 compiler warnings)
+- [ ] Manual Windows startup, chat, settings and device verification
 - [ ] Installer, upgrade, repair, and uninstall verification
 
 ## Evidence required to change status

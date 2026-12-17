@@ -1,40 +1,53 @@
 # SHADOW Delivery Roadmap
 
-A stage advances only with recorded evidence.
+A stage advances only with recorded evidence. This is a clean rebuild because the previous complete source and project archives are unavailable.
 
 ## Stage 0 — Repository foundation
 - [x] Confirm public visibility and proprietary licensing decision
 - [x] Establish repository policy, security guidance, and feature register
-- [ ] Verify GitHub repository settings and protections
-- [ ] Confirm branch/PR workflow
+- [x] Establish development branch and draft pull request workflow
 
-## Stage 1 — Source recovery and audit
-- [ ] Locate authoritative existing SHADOW source and exact commit (blocked: previous repo currently returns 404; see SOURCE-RECOVERY.md)
-- [ ] Create and verify a recoverable backup before migration
-- [ ] Inventory projects, dependencies, features, settings, tests, and installer
-- [ ] Record baseline build/test results and known defects
-- [ ] Import source without overwriting or silently dropping existing work
+## Stage 1 — Desktop application foundation
+- [x] Create a new .NET 8 WPF solution and Windows application project
+- [x] Add initial dark command-center shell and section navigation
+- [x] Add Windows CI Release build
+- [x] Add SHADOW.Core tests (13 passing) and DPAPI storage tests (4 passing)
+- [x] Pass Windows Release build with zero compiler warnings
+- [ ] Run the app on Windows and verify startup, layout, navigation and resize behavior
 
-## Stage 2 — Build and quality pipeline
-- [ ] Add CI that builds the actual solution and runs its real tests
-- [ ] Add static analysis and dependency/security checks where practical
-- [ ] Produce versioned build artifacts and retain logs
-- [ ] Verify clean install, launch, upgrade, repair, and uninstall on Windows
+## Stage 2 — Core assistant and local conversation data
+- [x] Add provider-neutral chat contracts and OpenAI-compatible streaming client
+- [x] Add provider settings UI and DPAPI-protected API key storage
+- [x] Add streamed AI Chat UI and cancellation control (automated tests pass; manual UI verification pending)
+- [x] Add short-request provider connectivity diagnostic (build passed; live account test pending)
+- [x] Add DPAPI-encrypted local conversation history, restore and confirmed clear action (4 storage tests pass)
+- [ ] Add live provider verification with a real account key
+- [ ] Add user-controlled semantic memory, backup and recovery
+- [ ] Add explicit online/offline provider selection and local model integration
 
-## Stage 3 — Core reliability
-- [ ] Stabilize startup, settings, logging, error recovery, and diagnostics
-- [ ] Validate chat/model configuration and online/offline behavior
-- [ ] Validate voice device discovery and graceful fallback
-- [ ] Validate persistence, encryption, backup, and recovery
+## Stage 3 — Voice and language
+- [~] Add provider-neutral voice contracts, OpenAI-compatible transcription/speech adapter, and speech→chat→speech orchestration service (automated verification pending)
+- [ ] Add microphone capture, recording lifecycle, audio playback and device recovery
+- [ ] Urdu-script, Roman Urdu, English and mixed-language input handling
+- [ ] Speech recognition and natural Urdu/English speech output
+- [ ] Microphone discovery, device switching and graceful no-microphone mode
+- [ ] Wake word as an optional service
 
-## Stage 4 — Agent and action capabilities
-- [ ] Implement orchestrator and specialist-agent contracts
-- [ ] Add approval-gated computer, browser, and file actions
-- [ ] Add integrations incrementally with permission and failure tests
+## Stage 4 — Orchestrator and specialist agents
+- [x] Add typed agent contracts, registry and orchestrator dispatch; chat uses the Conversation Agent
+- [ ] Add intent-based routing and specialist agent selection
+- [ ] Add coding, research, file, browser and creative specialist agents
+- [ ] Add task progress, cancellation, audit trail and recovery
 
-## Stage 5 — UX and compatibility
-- [ ] Refine dashboard, settings, layout, and accessibility
-- [ ] Test on low-resource hardware and representative ordinary PCs
+## Stage 5 — Computer and connected services
+- [ ] Add permissioned desktop and browser actions
+- [ ] Add safe file operations and software installation workflow
+- [ ] Add external services and device integrations incrementally
+
+## Stage 6 — Quality, compatibility and release
+- [ ] Add integration and workflow tests for end-to-end capabilities
+- [ ] Test Windows 11 x64 on low-resource and representative ordinary PCs
+- [ ] Verify installer, upgrade, repair and uninstall on a clean Windows machine
 - [ ] Publish only verified installers with release notes and checksums
 
 ## Release gate

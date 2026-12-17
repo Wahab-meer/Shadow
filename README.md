@@ -1,36 +1,59 @@
 # SHADOW
 
-SHADOW is a Windows desktop AI assistant project. The repository is currently being prepared for a verified source-code import and staged implementation.
+SHADOW is a Windows desktop personal AI assistant being rebuilt as a unified, agent-oriented application.
 
-## Repository policy
+## Implemented foundation
 
-- **Visibility:** Public
-- **License:** Proprietary. The proprietary notice does not make a public repository private; GitHub's Terms still allow users to view and fork public repositories. See [GitHub's licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
-- **Default branch:** `main` is reserved for reviewed, stable changes.
-- **Development:** Work is carried out on focused branches and merged only after review and verification.
+- .NET 8 WPF Windows desktop solution (SHADOW.sln)
+- Dark purple/blue command-center shell with Overview, AI Chat, Agents, Voice Studio, Memory, Computer Control, Files & Projects, and Settings navigation
+- Separate SHADOW.Core library with provider-neutral chat, agent and voice contracts
+- Initial OpenAI-compatible voice adapter for audio transcription and WAV speech synthesis, plus a core speech→chat→speech orchestration service (microphone capture and playback integration are not yet implemented)
+- AI Chat streams responses through an agent registry and orchestrator to the Conversation Agent; specialist-agent routing is still in development
+- Provider settings for API base URL, model and key, with a short-request connection test
+- API key and local conversation history protected with Windows DPAPI for the current Windows user
+- Conversation history restores across launches, retains up to 200 messages and can be cleared with confirmation
+- Standard-user launch manifest; the shell does not request administrator privileges
+- No mandatory discrete GPU dependency
 
-See [LICENSE](LICENSE), [SECURITY.md](SECURITY.md), and the project records in [docs/](docs/).
+## Provider setup
 
-## Current state
+Open **Settings**, enter an OpenAI-compatible API base URL, model name and API key, then save. The default endpoint field is https://api.openai.com/v1; use a model name enabled for your provider account. The key is encrypted on the current Windows account and is not written into the repository.
 
-This repository currently contains the initial README baseline only. The application source, solution files, build pipeline, and installer have **not yet been imported or verified here**. No feature should be considered implemented merely because it appears in the roadmap.
+In **Settings**, use **Test connection** to send one short prompt and confirm that the configured endpoint and model return a response. This may incur a small provider charge.
 
-## Project records
+Open **AI Chat** and send a message. Responses stream into the conversation as they are generated; use **Stop** to cancel an in-flight response. Completed exchanges are stored locally in encrypted form. Use **Clear history** to remove the saved conversation history; SHADOW asks for confirmation first.
 
-- [Feature register](docs/FEATURE-REGISTER.md) — requested capabilities and honest status tracking.
-- [Architecture direction](docs/ARCHITECTURE.md) — intended modular architecture; subject to source audit.
-- [Roadmap](docs/ROADMAP.md) — staged delivery and verification gates.
-- [Source recovery audit](docs/SOURCE-RECOVERY.md) — provenance and safe migration gate.
-- [Contributing](CONTRIBUTING.md) — branch, commit, and review rules.
+## Product architecture
 
-## Development principles
+The intended design is a central orchestrator coordinating specialist capabilities: conversation, voice, memory, coding, browser automation and desktop automation. The current orchestrator spine routes the chat experience through a registered Conversation Agent; other specialist agents and intent-based skill routing are planned.
 
-1. Audit and preserve existing project source before migration.
-2. Keep a recoverable Git history; never replace the project with an unrelated rewrite.
-3. Track each capability as planned, in progress, implemented, tested, or blocked.
-4. Do not call a build, test, installer, or hardware check successful unless its result is recorded.
-5. Keep credentials, tokens, and personal information out of Git.
+Actions that can affect the user's computer or external accounts must use scoped permissions, previews and user confirmation. SHADOW must not claim an action succeeded unless the underlying operation reports success.
 
-## Intended platform
+## Compatibility direction
 
-Windows desktop, with x64 as the initial packaging target and compatibility work for ordinary Windows PCs. Minimum hardware support must be established by real tests rather than promises. Until the application source is imported, CI can validate repository records but cannot perform an application build.
+The first target is Windows 11 x64, including modest PCs (the initial target profile is 4 GB RAM and entry-level graphics). The desktop shell must not require a GPU. Heavy models and optional services must be configurable and must not block basic app startup. Actual compatibility claims require testing on real hardware.
+
+## Build and run
+
+On Windows with the .NET 8 SDK:
+
+```powershell
+dotnet restore SHADOW.sln
+dotnet build SHADOW.sln --configuration Release
+dotnet test SHADOW.sln --configuration Release
+dotnet run --project src/SHADOW/SHADOW.csproj
+```
+
+Windows CI run #210 built the solution and passed all 23 automated tests (19 core/voice and 4 encrypted-storage tests). That run emitted 2 xUnit analyzer warnings in the multipart test; a follow-up commit removes them, and a fresh zero-warning run is pending. The WPF interface, microphone/speaker devices and live provider still need manual testing on a real Windows PC with a provider account.
+
+## Honest implementation status
+
+This is an early working foundation, **not a feature-complete assistant**. Intent-based routing to specialist agents, user-controlled semantic memory, microphone-integrated Urdu/English speech recognition and synthesis, wake word, browser automation, permissioned desktop control, coding workflows, hardware compatibility testing and signed installer packaging remain pending.
+
+No capability should be described as complete until its implementation and tests are recorded. See:
+
+- [Feature register](docs/FEATURE-REGISTER.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Source recovery audit](docs/SOURCE-RECOVERY.md)
+- [Security policy](SECURITY.md)
