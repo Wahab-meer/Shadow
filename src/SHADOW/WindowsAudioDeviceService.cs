@@ -40,7 +40,6 @@ public sealed class WindowsAudioDeviceService : IDisposable
                 throw new InvalidOperationException("A microphone recording is already active.");
             if (WaveIn.DeviceCount == 0)
                 throw new InvalidOperationException("Windows did not report an available microphone.");
-
             if (deviceNumber < 0 || deviceNumber >= WaveIn.DeviceCount)
                 throw new ArgumentOutOfRangeException(nameof(deviceNumber), "The selected microphone is not available.");
 
@@ -57,27 +56,37 @@ public sealed class WindowsAudioDeviceService : IDisposable
             };
             _input.DataAvailable += OnDataAvailable;
             _input.RecordingStopped += OnRecordingStopped;
-            _input.StartRecording();
+            try
+            {
+                _input.StartRecording();
+            }
+            catch
+            {
+                _input.DataAvailable -= OnDataAvailable;
+                _input.RecordingStopped -= OnRecordingStopped;
+                _input.Dispose();
+                _input = null;
+                _writer.Dispose();
+                _writer = null;
+                _recording.Dispose();
+                _recording = null;
+                _recordingStopped = null;
+                throw;
+            }
         }
     }
 
-    public async Task<byte[]> StopRecordingAsync(CancellationToken cancellationToken = default)
+    public async Task<byte[]> StopRecordingAsync()
     {
-        WaveInEvent input;
         Task<StoppedEventArgs> stopped;
         lock (_sync)
         {
-            input = _input ?? throw new InvalidOperationException("No microphone recording is active.");
+            var input = _input ?? throw new InvalidOperationException("No microphone recording is active.");
             stopped = _recordingStopped!.Task;
             input.StopRecording();
         }
 
-        using var registration = cancellationToken.Register(() =>
-        {
-            try { input.StopRecording(); } catch (ObjectDisposedException) { }
-        });
-        var result = await stopped.WaitAsync(cancellationToken).ConfigureAwait(false);
-
+        var result = await stopped.ConfigureAwait(false);
         lock (_sync)
         {
             _writer?.Flush();
