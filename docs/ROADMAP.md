@@ -1,19 +1,23 @@
 # SHADOW Delivery Roadmap
 
-A stage advances only with recorded evidence.
+A stage advances only with recorded evidence. A checked box means the stated repository task was completed; it does not imply the desktop application is production-ready.
 
 ## Stage 0 — Repository foundation
-- [x] Confirm public visibility and proprietary licensing decision
-- [x] Establish repository policy, security guidance, and feature register
-- [ ] Verify GitHub repository settings and protections
+- [x] Establish public repository and proprietary licensing decision
+- [x] Add repository policy, security guidance, and feature register
+- [ ] Verify GitHub repository settings and branch protections
 - [ ] Confirm branch/PR workflow
 
 ## Stage 1 — Source recovery and audit
-- [ ] Locate authoritative existing SHADOW source and exact commit (blocked: previous repo currently returns 404; see SOURCE-RECOVERY.md)
-- [ ] Create and verify a recoverable backup before migration
-- [ ] Inventory projects, dependencies, features, settings, tests, and installer
-- [ ] Record baseline build/test results and known defects
-- [ ] Import source without overwriting or silently dropping existing work
+- [x] Search the user's Library for prior SHADOW source archives
+- [x] Recover and inspect the December 7–8 Foundation, Online AI, Voice, and Unified development snapshots
+- [x] Record archive inventory, checksum, source layout, capabilities, and limitations
+- [x] Preserve original Library archives unchanged
+- [ ] Identify the exact source revision that produced the December 10 installed executable
+- [ ] Compare candidate source snapshots with the installed-build crash and packaging evidence
+- [ ] Compile candidate source on Windows with .NET 8 and record build output
+- [ ] Create a reviewed source backup/branch before migration
+- [ ] Import the selected baseline without overwriting or silently dropping existing work
 
 ## Stage 2 — Build and quality pipeline
 - [ ] Add CI that builds the actual solution and runs its real tests
@@ -22,19 +26,20 @@ A stage advances only with recorded evidence.
 - [ ] Verify clean install, launch, upgrade, repair, and uninstall on Windows
 
 ## Stage 3 — Core reliability
-- [ ] Stabilize startup, settings, logging, error recovery, and diagnostics
+- [ ] Stabilize startup, window resize/minimize/close, settings, logging, and diagnostics
 - [ ] Validate chat/model configuration and online/offline behavior
-- [ ] Validate voice device discovery and graceful fallback
+- [ ] Validate voice device discovery, cancellation, language selection, and graceful fallback
 - [ ] Validate persistence, encryption, backup, and recovery
 
-## Stage 4 — Agent and action capabilities
+## Stage 4 — Voice-first assistant and action capabilities
+- [ ] Implement reliable voice-first interaction and explicit spoken-command routing
 - [ ] Implement orchestrator and specialist-agent contracts
 - [ ] Add approval-gated computer, browser, and file actions
-- [ ] Add integrations incrementally with permission and failure tests
+- [ ] Add integrations incrementally with permission, cancellation, and failure tests
 
 ## Stage 5 — UX and compatibility
 - [ ] Refine dashboard, settings, layout, and accessibility
-- [ ] Test on low-resource hardware and representative ordinary PCs
+- [ ] Test on the stated low-resource Windows 11 PC and representative ordinary PCs
 - [ ] Publish only verified installers with release notes and checksums
 
 ## Release gate
