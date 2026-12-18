@@ -1,42 +1,45 @@
 # SHADOW
 
-SHADOW is a voice-first Windows desktop AI assistant project. The repository is being prepared for a verified application-source recovery and staged implementation.
+SHADOW is a new, greenfield Windows desktop AI companion project. Its product direction is informed by the user's requested Stonic AI experience: a character-led desktop companion with natural voice conversation, memory, configurable personality, skills, and everyday PC assistance.
+
+## Clean-start rule
+
+This repository is not a continuation of any previous SHADOW build. No old SHADOW source code, ZIP archives, executables, interface, design, feature implementation, or architecture may be recovered, imported, copied, adapted, or used as a reference. All application code and design will be created independently.
 
 ## Repository policy
 
+- **Repository:** [Wahab-meer/Shadow](https://github.com/Wahab-meer/Shadow)
 - **Visibility:** Public
-- **License:** Proprietary. Public visibility still permits viewing and forking through GitHub's platform functionality; it does not grant a general software license.
-- **Default branch:** `main` is reserved for reviewed, stable changes.
-- **Development:** Work should use focused branches and be merged only after review and verification.
+- **License:** Proprietary. Public visibility does not grant a general software license.
+- **Default branch:** `main`
 
-See [LICENSE](LICENSE), [SECURITY.md](SECURITY.md), and the project records in [docs/](docs/).
+## Product target
+
+- Windows 10 and Windows 11, x64.
+- Internet connection for cloud AI features.
+- Microphone for voice interaction.
+- No dedicated GPU requirement for core cloud-assisted use.
+- Lightweight desktop client, with performance measured on ordinary PCs including 4GB RAM and 8GB+ systems.
+
+Stonic AI's public requirements describe Windows 10/11 64-bit, internet, microphone, and 8GB+ RAM as a comfortable baseline. SHADOW will be tested on lower-memory systems rather than claiming compatibility without evidence.
 
 ## Current verified state
 
-The repository contains project governance and planning records, including a feature register, architecture direction, roadmap, source-recovery audit, and a starter GitHub Actions workflow.
-
-**The SHADOW desktop application source has not yet been imported into this repository.** There is currently no solution or application project here, so no application build, feature, or Windows installer can be claimed as passing from this repository. The CI workflow can check repository records; its .NET build step is intentionally skipped until a solution is present.
-
-The source-recovery audit records a historical December 8 WPF snapshot and December 10 installed-app crash diagnostics. The historical snapshot does not match the installed build's reported missing `NavButton` resource, so it must not be treated as the authoritative source or imported as a replacement. See [docs/SOURCE-RECOVERY.md](docs/SOURCE-RECOVERY.md).
+This repository currently contains project documentation only. No working desktop application, installer, or feature-complete build is available yet. The next implementation work must create a new application from scratch and add CI that builds and tests that actual application.
 
 ## Project records
 
-- [Feature register](docs/FEATURE-REGISTER.md) — requested capabilities and evidence-based status tracking.
-- [Architecture direction](docs/ARCHITECTURE.md) — intended modular architecture, subject to source audit.
-- [Roadmap](docs/ROADMAP.md) — staged delivery and verification gates.
-- [Source recovery audit](docs/SOURCE-RECOVERY.md) — source provenance and safe migration gate.
-- [Contributing](CONTRIBUTING.md) — branch, commit, and review rules.
+- [Feature register](docs/FEATURE-REGISTER.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Legacy exclusion policy](docs/SOURCE-RECOVERY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
 
-## Development principles
+## Delivery principles
 
-1. Recover and preserve authoritative project source before migration.
-2. Keep a recoverable Git history; never replace the project with an unrelated rewrite.
-3. Track each capability as planned, in progress, implemented, tested, or blocked.
-4. Do not call a build, test, installer, or hardware check successful unless its result is recorded.
-5. Keep credentials, tokens, and personal information out of Git.
-6. Keep SHADOW voice-first; buttons support essential controls but must not substitute for spoken-command functionality.
-7. Require explicit approval for consequential computer actions.
-
-## Intended platform
-
-Windows desktop, x64 initially, with compatibility work for ordinary Windows PCs. The user's stated low-resource test target is Windows 11, 4 GB RAM, Intel Core i3 3rd generation, and a low-end 1 GB AMD GPU. This is a target to validate, not a compatibility claim. The application should not require a dedicated GPU for its basic desktop and online-assistant paths.
+1. Build a new product independently; do not use legacy SHADOW material.
+2. Prioritize a reliable voice companion and the everyday skills described in the feature register.
+3. Keep the app lightweight and cloud-assisted; do not require a gaming GPU.
+4. Make privacy, memory controls, permissions, and cancellation visible.
+5. Do not claim a feature, build, test, installer, or PC compatibility until it has been verified.
