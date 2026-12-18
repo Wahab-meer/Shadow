@@ -1,72 +1,66 @@
 # SHADOW Feature Register
 
-**Status legend:** Planned = requested but not implemented/verified here; In progress = active work with evidence; Implemented = code exists in the selected repository baseline; Tested = verification evidence recorded; Blocked = dependency prevents progress.
+**Product reference:** Stonic AI's currently published Windows desktop companion experience. This register describes requirements to implement independently; it does not imply existing code or feature completion.
 
-**Baseline:** This repository contains planning records only; no desktop application source has been imported. Historical WPF/.NET 8 prototype archives have now been recovered and inspected in the user's Library. Their source-level features are recorded below as archive evidence only, not as implemented or tested features of this repository. See [SOURCE-RECOVERY.md](SOURCE-RECOVERY.md).
+**Legacy exclusion:** No previous SHADOW code, UI, features, assets, or architecture may be used. All implementation must be new.
 
-## Archive evidence — not yet migrated or verified
+**Status legend:** Planned, In progress, Implemented, Tested, Blocked. Nothing is marked implemented or tested until evidence exists in this repository.
 
-| Capability | Evidence in Dec 8 unified snapshot | Current verification |
-|---|---|---|
-| Online AI chat | OpenAI-compatible Chat Completions request code | Not built or network-tested |
-| Conversation history | SQLite message table and history loading | Not migration-tested |
-| User-triggered memory | SQLite memory records and recent-memory context | Not privacy/security-tested |
-| Speech output | Windows SAPI synthesizer, voice selection, speed, stop | Not tested on target PC |
-| Speech input | Windows Speech Recognition dictation and confidence filter | Urdu language availability not verified |
-| Computer actions | Permission-prompted Notepad and Calculator launch | Limited prototype only |
-| Dashboard | WPF navigation and dark UI | Not usability or resize-tested |
+## Desktop companion experience
+- [ ] Persistent desktop companion presence
+- [ ] Original polished animated interface and character presentation
+- [ ] Character selection/custom identity, name, voice, and personality
+- [ ] Optional floating/always-visible desktop mode
+- [ ] Responsive layout and normal Windows window controls
 
-The archived README states that no dedicated Urdu voice model, guaranteed Urdu recognizer, offline LLM, wake word, advanced computer control, full file operations, auto-updater, or signed installer is included. These archive observations do not change the status of any feature below.
+## Conversation
+- [ ] Natural real-time voice conversation
+- [ ] Text chat
+- [ ] Streaming responses and interruption
+- [ ] Global push-to-talk hotkey configurable by user
+- [ ] Optional hands-free conversation
+- [ ] Spoken-first greetings or contextual responses, controlled by settings
 
-## Core assistant
-- [ ] AI chat, streaming responses, cancellation, conversation history
-- [ ] Universal Agent / main orchestrator
-- [ ] Specialist agents and skill routing
-- [ ] Online model configuration and provider abstraction
-- [ ] Offline/local model integration and resource-aware fallback
-- [ ] Character/personality configuration and persistence
+## Memory
+- [ ] Local persistent memory
+- [ ] Memory visible to user, editable, pinnable, and deletable
+- [ ] Contextual recall and follow-up understanding
+- [ ] Pause/resume memory and clear-memory controls
+- [ ] Local backup and restore
 
-## Voice and language
-- [ ] Speech input and speech output
-- [ ] Pakistani Urdu script, Roman Urdu, English, and mixed-language commands
-- [ ] Natural Urdu speech recognition and text-to-speech
-- [ ] Wake word and hands-free conversation
-- [ ] Microphone discovery, device switching, disconnect recovery, and graceful no-microphone mode
+## Skills and PC assistance
+- [ ] Enable/disable skills
+- [ ] Open applications by voice
+- [ ] Find and open files with permission
+- [ ] Open websites and perform browser lookups
+- [ ] Media playback/control where supported
+- [ ] Basic PC status and resource explanations
+- [ ] Task progress display, stop action, and Esc cancellation
+- [ ] Approval prompts for sensitive or consequential actions
 
-## Memory and data
-- [ ] Persistent user-controlled memory
-- [ ] Encrypted local database and sensitive-data handling
-- [ ] Backup, export, restore, and recovery flow
-- [ ] Clear data boundaries and privacy controls
+## Awareness and privacy
+- [ ] Optional screen/context awareness
+- [ ] Awareness can be disabled immediately and visibly
+- [ ] No camera or screen capture without explicit user-facing controls
+- [ ] Clear explanation of what is sent to cloud AI
+- [ ] Local storage for memory and local PC operations
+- [ ] Secure handling of credentials and sensitive data
 
-## Computer and browser control
-- [ ] Approval-gated keyboard and mouse actions
-- [ ] Application launch and window management
-- [ ] File operations with confirmation for destructive actions
-- [ ] Browser automation for supported browsers and HTTP/HTTPS workflows
-- [ ] Software installation with explicit approval and trusted-source checks
-- [ ] Safe execution, audit log, cancellation, and recovery
+## Language and accessibility
+- [ ] Urdu script, Roman Urdu, English, and mixed-language conversation
+- [ ] Speech recognition language/device selection
+- [ ] Speech output voice selection and rate
+- [ ] Keyboard navigation, readable scaling, and accessible controls
+- [ ] Graceful operation when no microphone is available
 
-## Development and creative tools
-- [ ] Coding agent for projects, IDEs, builds, tests, and fixes
-- [ ] Video editing and content-production workflows
-- [ ] Image, logo, thumbnail, and graphic-design workflows
-- [ ] YouTube workflow automation
-- [ ] Facebook and Instagram management integrations
+## Installation and performance
+- [ ] Windows 10/11 x64 installer
+- [ ] No dedicated GPU requirement for core cloud-assisted use
+- [ ] Resource-aware startup and idle behavior
+- [ ] Test 4GB RAM and 8GB+ RAM systems
+- [ ] Network and microphone diagnostics
+- [ ] Update, repair, rollback, and clean uninstall
 
-## Devices and connectivity
-- [ ] Phone integration
-- [ ] Secure connection to additional PCs
-- [ ] Permission model for remote actions and device pairing
+## Verification rule
 
-## Desktop experience and compatibility
-- [ ] Unified dashboard and navigation
-- [ ] Clean responsive layout, animation, and accessibility
-- [ ] Settings, diagnostics, and actionable error reporting
-- [ ] Hardware capability detection without unnecessary GPU dependency
-- [ ] Windows compatibility matrix (x64 first; other architectures only when supported)
-- [ ] Installer, upgrade, repair, and uninstall verification
-
-## Evidence required to change status
-
-Every checked item must link to implementation location and a test record in the selected repository baseline. End-to-end capabilities need workflow tests. A historical archive, placeholder, interface control, mock, or compile success alone is insufficient.
+Every item must link to new implementation code and a reproducible test. A mock screen, marketing description, or successful compile alone does not establish a working feature.
