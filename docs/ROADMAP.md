@@ -1,46 +1,66 @@
-# SHADOW Delivery Roadmap
+# SHADOW Greenfield Roadmap
 
-A stage advances only with recorded evidence. A checked box means the stated repository task was completed; it does not imply the desktop application is production-ready.
+SHADOW is a new Windows desktop AI companion, designed independently from all previous SHADOW work. Stonic AI is the user's chosen reference for product behavior, supported workflows, and practical PC requirements. No old SHADOW code, design, interface, features, or architecture may be reused.
 
-## Stage 0 — Repository foundation
-- [x] Establish public repository and proprietary licensing decision
-- [x] Add repository policy, security guidance, and feature register
-- [ ] Verify GitHub repository settings and branch protections
-- [ ] Confirm branch/PR workflow
+A stage is complete only when its implementation and verification evidence are recorded.
 
-## Stage 1 — Source recovery and audit
-- [x] Search the user's Library for prior SHADOW source archives
-- [x] Recover and inspect the December 7–8 Foundation, Online AI, Voice, and Unified development snapshots
-- [x] Record archive inventory, checksum, source layout, capabilities, and limitations
-- [x] Preserve original Library archives unchanged
-- [ ] Identify the exact source revision that produced the December 10 installed executable
-- [ ] Compare candidate source snapshots with the installed-build crash and packaging evidence
-- [ ] Compile candidate source on Windows with .NET 8 and record build output
-- [ ] Create a reviewed source backup/branch before migration
-- [ ] Import the selected baseline without overwriting or silently dropping existing work
+## Stage 0 — Clean project foundation
+- [x] Confirm the current repository: Wahab-meer/Shadow
+- [x] Record public visibility and proprietary licensing direction
+- [x] Explicitly prohibit use of all legacy SHADOW assets
+- [ ] Remove/replace conflicting legacy-recovery documentation
+- [ ] Establish product requirements from current Stonic AI public documentation
+- [ ] Define original SHADOW branding, UI, and architecture
 
-## Stage 2 — Build and quality pipeline
-- [ ] Add CI that builds the actual solution and runs its real tests
-- [ ] Add static analysis and dependency/security checks where practical
-- [ ] Produce versioned build artifacts and retain logs
-- [ ] Verify clean install, launch, upgrade, repair, and uninstall on Windows
+## Stage 1 — Product parity specification
+- [ ] Desktop character/companion presence and configurable personality
+- [ ] Natural two-way voice conversation and text chat
+- [ ] Push-to-talk global hotkey and optional hands-free mode
+- [ ] Persistent, user-visible and editable local memory
+- [ ] Skills for everyday PC assistance
+- [ ] Optional proactive awareness with clear privacy controls
+- [ ] Settings for voice, model/provider, character, permissions, and behavior
+- [ ] PC actions such as opening apps, finding files, and browser lookups
+- [ ] Clear stop/cancel controls, task visibility, and permission prompts
 
-## Stage 3 — Core reliability
-- [ ] Stabilize startup, window resize/minimize/close, settings, logging, and diagnostics
-- [ ] Validate chat/model configuration and online/offline behavior
-- [ ] Validate voice device discovery, cancellation, language selection, and graceful fallback
-- [ ] Validate persistence, encryption, backup, and recovery
+## Stage 2 — Lightweight Windows application
+- [ ] Build a native Windows 10/11 x64 desktop installer
+- [ ] Keep the UI and resident background footprint modest
+- [ ] Use cloud AI for inference so a dedicated GPU is not required
+- [ ] Keep local actions and user-controlled memory on the PC
+- [ ] Detect microphone/network availability and explain missing prerequisites
+- [ ] Ensure standard install, launch, resize, minimize, close, update, repair, and uninstall flows
 
-## Stage 4 — Voice-first assistant and action capabilities
-- [ ] Implement reliable voice-first interaction and explicit spoken-command routing
-- [ ] Implement orchestrator and specialist-agent contracts
-- [ ] Add approval-gated computer, browser, and file actions
-- [ ] Add integrations incrementally with permission, cancellation, and failure tests
+## Stage 3 — Voice and conversation
+- [ ] Implement streaming conversational pipeline
+- [ ] Implement speech recognition and natural speech output
+- [ ] Support Urdu, Roman Urdu, English, and mixed-language input as provider capabilities allow
+- [ ] Implement hotkey push-to-talk and interruption/cancellation
+- [ ] Test audio device changes, silence, noise, and network interruptions
 
-## Stage 5 — UX and compatibility
-- [ ] Refine dashboard, settings, layout, and accessibility
-- [ ] Test on the stated low-resource Windows 11 PC and representative ordinary PCs
-- [ ] Publish only verified installers with release notes and checksums
+## Stage 4 — Character, memory, and awareness
+- [ ] Character identity, name, voice, and personality settings
+- [ ] Local memory with view/edit/delete/pause controls
+- [ ] Contextual recall and follow-up conversations
+- [ ] Optional proactive awareness, off by default until explicitly enabled
+- [ ] Transparent privacy indicators and data controls
+
+## Stage 5 — Everyday PC skills
+- [ ] Open applications and websites by voice
+- [ ] Find and open files with user permission
+- [ ] Play/control browser media where supported
+- [ ] Basic system status explanations
+- [ ] Approval gates for destructive, sensitive, or consequential actions
+- [ ] Visible action history, stop button, and Esc cancellation
+
+## Stage 6 — Compatibility and release
+- [ ] Test clean install on Windows 10 and Windows 11 x64
+- [ ] Test 4GB RAM baseline and 8GB+ reference systems
+- [ ] Measure idle and active RAM/CPU usage
+- [ ] Verify operation without a dedicated GPU
+- [ ] Publish signed/versioned installer, checksums, and release notes
+- [ ] Verify upgrade, repair, rollback, and uninstall
 
 ## Release gate
-A release is not ready until source builds, automated tests pass, critical workflows are manually verified, the installer is tested on a clean Windows environment, and known limitations are disclosed.
+
+Do not claim parity, compatibility, or readiness until each advertised feature has an implementation and repeatable test evidence. Website requirements are a starting point, not proof that SHADOW already works.
