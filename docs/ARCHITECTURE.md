@@ -1,24 +1,40 @@
-# SHADOW Architecture Direction
+# SHADOW — New Architecture
 
-This is the intended direction, not a description of verified code. Revise it after auditing the imported source.
+This is a greenfield design direction. It is not based on previous SHADOW code, UI, features, or architecture. All implementation must be newly authored.
 
-## Intended shape
-- **Desktop shell:** Windows UI, navigation, settings, accessibility, diagnostics.
-- **Orchestrator:** interprets user intent, selects skills/agents, manages context, and coordinates results.
-- **Specialist agents:** focused capabilities such as programming, browser operations, file workflows, voice, and creative production.
-- **Capability services:** model providers, speech providers, memory/data storage, browser adapters, device adapters, and OS integration.
-- **Policy and approval layer:** permissions, user confirmation, action previews, cancellation, audit events, and safety boundaries.
-- **Persistence layer:** versioned settings, conversation data, encrypted sensitive records, backup, and recovery.
+## Product model
 
-## Architectural constraints
-1. Separate UI, orchestration, provider integrations, and OS actions.
-2. Expose computer-control operations through narrow, typed interfaces.
-3. Require approval for consequential actions such as deleting files, installing software, publishing content, or changing system settings.
-4. Degrade gracefully when microphone, GPU, network, or optional providers are unavailable.
-5. Make online/offline provider choice explicit and observable.
-6. Keep secrets out of source control and logs.
-7. Prefer low-memory and CPU-capable paths; do not require a dedicated GPU universally.
-8. Preserve existing code and public interfaces during migration unless a documented change is approved.
+A lightweight Windows desktop companion with a cloud-based conversational brain and local Windows capabilities. The desktop client should not require a dedicated GPU. Network connectivity is required for cloud AI features; local interface, settings, and permitted PC actions remain on the device.
 
-## Audit gate
-Inventory the existing solution/projects, target frameworks, dependencies, app entry points, persistence, UI navigation, tests, packaging, and known defects before refactoring.
+## Proposed components
+
+- **Windows desktop client:** Original interface, character presence, window lifecycle, tray/floating behavior, settings, diagnostics.
+- **Conversation runtime:** Streaming text/voice sessions, interruption, turn management, provider abstraction.
+- **Voice layer:** Microphone capture, speech recognition, speech synthesis, push-to-talk hotkey, device recovery.
+- **Character layer:** User-defined identity, name, voice, and personality.
+- **Memory service:** Local user-controlled memory, recall, editing, deletion, backup, and restore.
+- **Skills runtime:** Small independently permissioned skills for application launch, file discovery, browser lookup, and media control.
+- **Action broker:** Typed Windows operations, confirmation prompts, progress display, cancellation, and audit history.
+- **Cloud gateway/provider adapter:** Model and speech-provider communication, timeouts, retries, usage/error reporting.
+- **Privacy/security layer:** Local secret storage, data minimization, explicit awareness controls, and clear cloud data disclosure.
+
+## Performance principles
+
+1. Cloud inference avoids a dedicated GPU requirement.
+2. Keep the resident client and UI lightweight; avoid bundling local large language models by default.
+3. Load optional visual/voice capabilities only when needed.
+4. Detect system resources and degrade gracefully rather than blocking installation.
+5. Measure idle and active RAM/CPU use on 4GB and 8GB+ Windows systems.
+6. Support Windows 10/11 x64 as the initial compatibility target, subject to actual testing.
+
+## Safety and control
+
+- Show what a skill is about to do before sensitive actions.
+- Require confirmation for deleting or overwriting files, installing software, sending/publishing content, or changing system settings.
+- Provide immediate stop and cancellation.
+- Keep a visible record of actions.
+- Screen/camera awareness must be optional, clearly indicated, and controllable.
+
+## Implementation rule
+
+No legacy SHADOW material may be used as a source, template, baseline, or design reference. Stonic AI's public product descriptions may inform the requested feature/compatibility target, but SHADOW's code, branding, artwork, and visual assets must be original.
