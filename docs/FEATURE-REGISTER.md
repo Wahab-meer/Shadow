@@ -2,7 +2,7 @@
 
 **Status legend:** Planned = not implemented; In progress = code exists but end-to-end verification remains; Implemented = complete implementation with appropriate verification; Tested = verification evidence recorded; Blocked = dependency prevents progress.
 
-**Latest verified baseline:** Windows CI run #210 completed successfully: Release build succeeded and all 23 automated tests passed (19 core/voice tests and 4 encrypted-storage tests). That run reported 2 xUnit analyzer warnings in the multipart test; a follow-up commit removes those warnings, and a fresh zero-warning CI run is pending. Manual launch and live provider verification on a user's Windows PC remain pending.
+**Latest verified baseline:** Windows CI run #226 completed successfully: .NET 8 Release build and all 23 automated tests passed (19 core/voice tests and 4 encrypted-storage tests). Manual launch, live provider verification, and physical audio-device testing on a user's Windows PC remain pending.
 
 ## Desktop shell and experience
 - [x] .NET 8 WPF solution and Windows app entry point (Windows CI Release build passed)
@@ -23,9 +23,9 @@
 - [ ] Character/personality configuration and persistence
 
 ## Voice and language
-- [~] Provider-neutral voice contracts, OpenAI-compatible transcription/speech HTTP adapter, and speech→chat→speech orchestration service (implementation and tests added; latest CI verification pending)
-- [ ] Microphone capture, recording lifecycle and device selection
-- [ ] Playback pipeline, interruption and audio-device recovery
+- [~] Provider-neutral voice contracts, OpenAI-compatible transcription/speech HTTP adapter, and speech→chat→speech orchestration service (implementation and automated tests included in successful CI run #226)
+- [~] Windows microphone capture and WAV playback adapter with device enumeration, explicit recording start/stop, and cancellation-aware playback (code and build verified; not yet wired into Voice Studio or tested with physical devices)
+- [ ] Voice Studio UI integration, recording lifecycle controls, interruption and audio-device recovery
 - [ ] Speech input and speech output
 - [ ] Pakistani Urdu script, Roman Urdu, English, and mixed-language commands
 - [ ] Pakistani Urdu recognition quality and natural Urdu text-to-speech verification
@@ -62,7 +62,7 @@
 ## Compatibility and delivery
 - [ ] Hardware capability detection without unnecessary GPU dependency
 - [ ] Windows compatibility matrix (x64 first; other architectures only when supported)
-- [x] Windows CI Release build and 17 automated tests (run #126 passed with 0 compiler warnings)
+- [x] Windows CI Release build and 23 automated tests (run #226 passed; zero-warning status not yet independently confirmed)
 - [ ] Manual Windows startup, chat, settings and device verification
 - [ ] Installer, upgrade, repair, and uninstall verification
 
