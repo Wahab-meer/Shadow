@@ -44,11 +44,11 @@ dotnet test SHADOW.sln --configuration Release
 dotnet run --project src/SHADOW/SHADOW.csproj
 ```
 
-Windows CI run #210 built the solution and passed all 23 automated tests (19 core/voice and 4 encrypted-storage tests). That run emitted 2 xUnit analyzer warnings in the multipart test; a follow-up commit removes them, and a fresh zero-warning run is pending. The WPF interface, microphone/speaker devices and live provider still need manual testing on a real Windows PC with a provider account.
+Windows CI run #226 completed successfully: the .NET 8 Release solution build and all 23 automated tests passed (19 core/voice and 4 encrypted-storage tests). The Windows audio-device adapter now contains explicit microphone capture and WAV playback primitives, but it is not yet wired into the Voice Studio UI or verified end-to-end. The WPF interface, physical microphone/speaker devices and live provider still need manual testing on a real Windows PC with a provider account.
 
 ## Honest implementation status
 
-This is an early working foundation, **not a feature-complete assistant**. Intent-based routing to specialist agents, user-controlled semantic memory, microphone-integrated Urdu/English speech recognition and synthesis, wake word, browser automation, permissioned desktop control, coding workflows, hardware compatibility testing and signed installer packaging remain pending.
+This is an early working foundation, **not a feature-complete assistant**. Intent-based routing to specialist agents, user-controlled semantic memory, end-to-end Urdu/English voice interaction, wake word, browser automation, permissioned desktop control, coding workflows, hardware compatibility testing and signed installer packaging remain pending.
 
 No capability should be described as complete until its implementation and tests are recorded. See:
 

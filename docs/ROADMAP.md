@@ -1,6 +1,6 @@
 # SHADOW Delivery Roadmap
 
-A stage advances only with recorded evidence. This is a clean rebuild because the previous complete source and project archives are unavailable.
+Latest CI baseline: run #226 passed the Windows Release build and 23 automated tests. A stage advances only with recorded evidence. This is a clean rebuild because the previous complete source and project archives are unavailable.
 
 ## Stage 0 — Repository foundation
 - [x] Confirm public visibility and proprietary licensing decision
@@ -26,8 +26,9 @@ A stage advances only with recorded evidence. This is a clean rebuild because th
 - [ ] Add explicit online/offline provider selection and local model integration
 
 ## Stage 3 — Voice and language
-- [~] Add provider-neutral voice contracts, OpenAI-compatible transcription/speech adapter, and speech→chat→speech orchestration service (automated verification pending)
-- [ ] Add microphone capture, recording lifecycle, audio playback and device recovery
+- [x] Add provider-neutral voice contracts, OpenAI-compatible transcription/speech adapter, and speech→chat→speech orchestration service (Windows CI run #226 passed)
+- [~] Add Windows microphone capture, device enumeration and WAV playback adapter (implementation builds; Voice Studio wiring and physical-device verification remain pending)
+- [ ] Add recording/playback controls, interruption and audio-device recovery
 - [ ] Urdu-script, Roman Urdu, English and mixed-language input handling
 - [ ] Speech recognition and natural Urdu/English speech output
 - [ ] Microphone discovery, device switching and graceful no-microphone mode
