@@ -10,9 +10,11 @@ A stage is complete only when its implementation and verification evidence are r
 - [x] Explicitly prohibit use of all legacy SHADOW assets
 - [ ] Remove/replace conflicting legacy-recovery documentation
 - [ ] Establish product requirements from current Stonic AI public documentation
-- [ ] Define original SHADOW branding, UI, and architecture
+- [x] Define original SHADOW branding, UI, and architecture
 
 ## Stage 1 — Product parity specification
+
+**Current implementation note:** The `foundation/windows-desktop-shell` branch contains a first WPF shell and a Windows build workflow. This is not voice functionality or feature parity; the first CI build still needs to be observed and reviewed.
 - [ ] Desktop character/companion presence and configurable personality
 - [ ] Natural two-way voice conversation and text chat
 - [ ] Push-to-talk global hotkey and optional hands-free mode
