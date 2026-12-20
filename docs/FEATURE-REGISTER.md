@@ -8,7 +8,7 @@
 
 ## Desktop companion experience
 - [ ] Persistent desktop companion presence
-- [~] Initial responsive WPF desktop shell (foundation only; pending Windows CI verification)
+- [In progress] Initial responsive WPF desktop shell (foundation only; pending Windows CI verification)
 - [ ] Original polished animated interface and character presentation
 - [ ] Character selection/custom identity, name, voice, and personality
 - [ ] Optional floating/always-visible desktop mode
