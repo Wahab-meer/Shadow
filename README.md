@@ -25,7 +25,7 @@ Stonic AI's public requirements describe Windows 10/11 64-bit, internet, microph
 
 ## Current verified state
 
-This repository currently contains project documentation only. No working desktop application, installer, or feature-complete build is available yet. The next implementation work must create a new application from scratch and add CI that builds and tests that actual application.
+This branch now contains the first independently authored WPF desktop application shell, a .NET 8 solution, and a Windows GitHub Actions build workflow. The shell is only a UI foundation: voice, memory, AI connectivity, PC skills, and an installer are not implemented. A successful Windows CI build has not yet been observed, so the application is not yet verified.
 
 ## Project records
 
