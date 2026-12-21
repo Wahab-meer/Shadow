@@ -15,7 +15,7 @@
             </Border>
             <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
               <TextBlock Text="SHADOW" FontSize="17" FontWeight="Bold"/>
-              <TextBlock Text="DESKTOP COMPANION" FontSize="9" Foreground="{StaticResource MutedBrush}" CharacterSpacing="120"/>
+              <TextBlock Text="DESKTOP COMPANION" FontSize="9" Foreground="{StaticResource MutedBrush}"/>
             </StackPanel>
           </StackPanel>
           <TextBlock Text="WORKSPACE" Foreground="#71809D" FontSize="10" FontWeight="Bold" Margin="4,0,0,12"/>
@@ -34,14 +34,14 @@
     </Border>
     <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="42,38,42,32" MaxWidth="900" HorizontalAlignment="Left">
-        <TextBlock Text="YOUR DESKTOP COMPANION" Foreground="#9B91FF" FontSize="10" FontWeight="Bold" CharacterSpacing="150"/>
+        <TextBlock Text="YOUR DESKTOP COMPANION" Foreground="#9B91FF" FontSize="10" FontWeight="Bold"/>
         <TextBlock Text="Hello. I'm SHADOW." FontSize="31" FontWeight="SemiBold" Margin="0,9,0,5"/>
         <TextBlock Text="The new foundation is in place. Voice and PC skills will be connected in verified stages." Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap"/>
         <Border Background="#151D32" BorderBrush="#293653" BorderThickness="1" CornerRadius="18" Padding="26" Margin="0,28,0,18">
           <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
-              <TextBlock Text="CORE STATUS" Foreground="#8998B4" FontSize="10" FontWeight="Bold" CharacterSpacing="130"/>
+              <TextBlock Text="CORE STATUS" Foreground="#8998B4" FontSize="10" FontWeight="Bold"/>
               <TextBlock Text="Foundation workspace" FontSize="22" FontWeight="SemiBold" Margin="0,8,0,6"/>
               <TextBlock Text="This first build establishes the desktop shell. It does not yet listen to the microphone or execute computer commands." Foreground="#AAB6CB" FontSize="12" TextWrapping="Wrap" MaxWidth="480"/>
               <Border Background="#202A42" CornerRadius="7" Padding="10,7" HorizontalAlignment="Left" Margin="0,18,0,0">
@@ -56,7 +56,7 @@
             </Grid>
           </Grid>
         </Border>
-        <TextBlock Text="BUILD PLAN" FontSize="11" FontWeight="Bold" Foreground="#8998B4" CharacterSpacing="130" Margin="2,10,0,12"/>
+        <TextBlock Text="BUILD PLAN" FontSize="11" FontWeight="Bold" Foreground="#8998B4" Margin="2,10,0,12"/>
         <UniformGrid Columns="2">
           <Border Background="#141B2E" BorderBrush="#27334E" BorderThickness="1" CornerRadius="13" Padding="18" Margin="0,0,9,9">
             <StackPanel><TextBlock Text="01  Desktop foundation" Foreground="#C4BBFF" FontWeight="Bold"/><TextBlock Text="Window sizing, navigation shell and theme." Foreground="#91A0B8" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/></StackPanel>
