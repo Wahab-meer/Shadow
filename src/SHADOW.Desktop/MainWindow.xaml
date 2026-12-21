@@ -1,0 +1,78 @@
+<Window x:Class="SHADOW.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SHADOW" Height="760" Width="1180" MinHeight="620" MinWidth="900"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource WindowBrush}"
+        Foreground="#EAF0FF" FontFamily="Segoe UI">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="238"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Grid.Column="0" Background="#10172A" BorderBrush="#202B43" BorderThickness="0,0,1,0">
+      <DockPanel Margin="20,24">
+        <StackPanel DockPanel.Dock="Top">
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,34">
+            <Border Width="34" Height="34" CornerRadius="11" Background="#28264D" BorderBrush="#7167D9" BorderThickness="1">
+              <TextBlock Text="S" FontSize="20" FontWeight="Bold" Foreground="#B8AEFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+              <TextBlock Text="SHADOW" FontSize="17" FontWeight="Bold"/>
+              <TextBlock Text="DESKTOP COMPANION" FontSize="9" Foreground="{StaticResource MutedBrush}" CharacterSpacing="120"/>
+            </StackPanel>
+          </StackPanel>
+          <TextBlock Text="WORKSPACE" Foreground="#71809D" FontSize="10" FontWeight="Bold" Margin="4,0,0,12"/>
+          <Button Content="⌂   Overview" HorizontalContentAlignment="Left" Background="#29264B" BorderBrush="#4B438E" Margin="0,0,0,7"/>
+          <Button Content="◌   Conversation" HorizontalContentAlignment="Left" Margin="0,0,0,7" IsEnabled="False"/>
+          <Button Content="♫   Voice" HorizontalContentAlignment="Left" Margin="0,0,0,7" IsEnabled="False"/>
+          <Button Content="✧   Skills" HorizontalContentAlignment="Left" Margin="0,0,0,7" IsEnabled="False"/>
+          <Button Content="▤   Memory" HorizontalContentAlignment="Left" Margin="0,0,0,7" IsEnabled="False"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+          <Border Height="1" Background="#26314A" Margin="0,12,0,16"/>
+          <Button Content="⚙   Settings" HorizontalContentAlignment="Left" IsEnabled="False"/>
+          <TextBlock Text="FOUNDATION BUILD · 0.1.0" Foreground="#667590" FontSize="9" Margin="4,18,0,0"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="42,38,42,32" MaxWidth="900" HorizontalAlignment="Left">
+        <TextBlock Text="YOUR DESKTOP COMPANION" Foreground="#9B91FF" FontSize="10" FontWeight="Bold" CharacterSpacing="150"/>
+        <TextBlock Text="Hello. I'm SHADOW." FontSize="31" FontWeight="SemiBold" Margin="0,9,0,5"/>
+        <TextBlock Text="The new foundation is in place. Voice and PC skills will be connected in verified stages." Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap"/>
+        <Border Background="#151D32" BorderBrush="#293653" BorderThickness="1" CornerRadius="18" Padding="26" Margin="0,28,0,18">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="CORE STATUS" Foreground="#8998B4" FontSize="10" FontWeight="Bold" CharacterSpacing="130"/>
+              <TextBlock Text="Foundation workspace" FontSize="22" FontWeight="SemiBold" Margin="0,8,0,6"/>
+              <TextBlock Text="This first build establishes the desktop shell. It does not yet listen to the microphone or execute computer commands." Foreground="#AAB6CB" FontSize="12" TextWrapping="Wrap" MaxWidth="480"/>
+              <Border Background="#202A42" CornerRadius="7" Padding="10,7" HorizontalAlignment="Left" Margin="0,18,0,0">
+                <TextBlock Text="VOICE ENGINE · NOT CONNECTED YET" FontSize="9" Foreground="#C3B8FF" FontWeight="Bold"/>
+              </Border>
+            </StackPanel>
+            <Grid Grid.Column="1" Width="150" Height="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Ellipse Fill="#211F49" Stroke="#5B54A8" StrokeThickness="1"/>
+              <Ellipse Margin="13" Fill="#29265B" Stroke="#8C7EFF" StrokeThickness="1.5"/>
+              <Ellipse Margin="31" Fill="#403879" Opacity="0.9"/>
+              <Ellipse Width="28" Height="28" Fill="#C3B9FF" Effect="{x:Null}"/>
+            </Grid>
+          </Grid>
+        </Border>
+        <TextBlock Text="BUILD PLAN" FontSize="11" FontWeight="Bold" Foreground="#8998B4" CharacterSpacing="130" Margin="2,10,0,12"/>
+        <UniformGrid Columns="2">
+          <Border Background="#141B2E" BorderBrush="#27334E" BorderThickness="1" CornerRadius="13" Padding="18" Margin="0,0,9,9">
+            <StackPanel><TextBlock Text="01  Desktop foundation" Foreground="#C4BBFF" FontWeight="Bold"/><TextBlock Text="Window sizing, navigation shell and theme." Foreground="#91A0B8" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/></StackPanel>
+          </Border>
+          <Border Background="#141B2E" BorderBrush="#27334E" BorderThickness="1" CornerRadius="13" Padding="18" Margin="9,0,0,9">
+            <StackPanel><TextBlock Text="02  Voice pipeline" Foreground="#C4BBFF" FontWeight="Bold"/><TextBlock Text="Microphone capture, speech recognition and spoken replies." Foreground="#91A0B8" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/></StackPanel>
+          </Border>
+          <Border Background="#141B2E" BorderBrush="#27334E" BorderThickness="1" CornerRadius="13" Padding="18" Margin="0,9,9,0">
+            <StackPanel><TextBlock Text="03  Conversation runtime" Foreground="#C4BBFF" FontWeight="Bold"/><TextBlock Text="Cloud provider adapter, streaming and interruption." Foreground="#91A0B8" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/></StackPanel>
+          </Border>
+          <Border Background="#141B2E" BorderBrush="#27334E" BorderThickness="1" CornerRadius="13" Padding="18" Margin="9,9,0,0">
+            <StackPanel><TextBlock Text="04  Safe PC skills" Foreground="#C4BBFF" FontWeight="Bold"/><TextBlock Text="Permission-based actions, visible progress and cancel." Foreground="#91A0B8" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/></StackPanel>
+          </Border>
+        </UniformGrid>
+        <TextBlock Text="No GPU requirement is planned for cloud-assisted inference. Actual memory and CPU usage will be measured on target PCs before compatibility is claimed." Foreground="#7888A4" FontSize="10" TextWrapping="Wrap" Margin="2,20,0,0"/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>
