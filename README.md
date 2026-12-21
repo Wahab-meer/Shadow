@@ -25,7 +25,7 @@ Stonic AI's public requirements describe Windows 10/11 64-bit, internet, microph
 
 ## Current verified state
 
-This repository currently contains project documentation only. No working desktop application, installer, or feature-complete build is available yet. The next implementation work must create a new application from scratch and add CI that builds and tests that actual application.
+This repository now contains the first newly authored .NET 8 WPF desktop shell under `src/SHADOW.Desktop` and the `SHADOW.sln` solution. The shell provides a resizable Windows window and an original dark workspace layout. Microphone input, AI conversation, memory, PC actions, installer, and release packaging are not implemented yet. GitHub Actions is configured to build the solution on Windows; its first application build must pass before this foundation is considered verified.
 
 ## Project records
 
