@@ -9,4 +9,7 @@
     <RootNamespace>SHADOW.Desktop</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SHADOW.Core/SHADOW.Core.csproj" />
+  </ItemGroup>
 </Project>
